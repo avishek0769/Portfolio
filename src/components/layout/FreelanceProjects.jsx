@@ -17,6 +17,27 @@ import {
 
 const freelanceProjects = [
     {
+        id: "8th-day-cafe",
+        title: "8th Day Café - Café & Bakery Website",
+        category: "Food Business",
+        isApp: false,
+        link: "https://8thdaycafe.netlify.app",
+        images: Array.from({ length: 9 }, (_, i) => `/freelancing-projects/cafe/cafe-${i + 1}.png`),
+        description: "A premium editorial-style website for 8th Day Café, bringing its American café culture and Kolkata presence to life through immersive visuals, thoughtful storytelling, and an elegant digital menu.",
+        businessImpact: [
+            { label: "Brand Presence", value: "Dedicated Digital Identity" },
+            { label: "Menu Experience", value: "Interactive Digital Menu" },
+            { label: "Customer Discovery", value: "Centralised Café Information" },
+        ],
+        benefits: [
+            "Builds a distinctive online identity that reflects the café's American roots and personality",
+            "Presents signature coffees, beverages, and bakery offerings through an organised visual menu",
+            "Uses editorial typography, warm colours, and subtle animations to create a premium café experience",
+            "Highlights the brand's story, philosophy, and connection with the Kolkata community",
+            "Makes essential café information and visit details easily accessible",
+        ],
+    },
+    {
         id: "unevox",
         title: "Unevox - Social Media Marketing Agency Website",
         category: "Business Website & Digital Agency",
@@ -201,11 +222,6 @@ export default function FreelanceProjects() {
                                 <Globe size={16} className={isActive ? "text-white" : "text-blue-400"} />
                             )}
                             <span>{p.title.split("-")[0].trim()}</span>
-                            {p.isApp && (
-                                <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30 ml-1">
-                                    App
-                                </span>
-                            )}
                         </button>
                     );
                 })}

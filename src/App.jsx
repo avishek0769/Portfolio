@@ -4,12 +4,13 @@ import Navbar from './components/layout/Navbar';
 import Home from './components/pages/Home';
 import AllProjects from './components/pages/AllProjects';
 import NotFound from './components/pages/NotFound';
+import AsciiBackground from './components/layout/AsciiBackground';
 
 function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="portfolio-shell">
-        <a href="#main-content" className="skip-link">Skip to main content</a>
+        <AsciiBackground />
         <Navbar />
         <main id="main-content">
           <Routes>

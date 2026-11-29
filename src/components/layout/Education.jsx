@@ -21,13 +21,13 @@ const educationData = [
 
 function Education() {
     return (
-        <section id="education" aria-label="Education" className="py-20 px-4 md:px-10 max-w-7xl mx-auto">
+        <section id="education" aria-label="Education" className="py-20 px-4 md:px-10 max-w-7xl mx-auto bg-transparent">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
                 viewport={{ once: true }}
-                className="flex flex-col gap-12"
+                className="flex flex-col gap-12 bg-transparent"
             >
                 <div className="flex flex-col gap-4 items-center text-center mb-4">
                     <motion.h2

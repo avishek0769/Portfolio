@@ -35,7 +35,7 @@ function AboutMe() {
     ];
 
     return (
-        <section id="about" className="py-6 px-4 sm:px-6 md:px-10 max-w-5xl mx-auto text-white relative z-10">
+        <section id="about" className="py-6 px-4 sm:px-6 md:px-10 max-w-5xl mx-auto text-white relative z-10 bg-transparent">
             {/* Header Badge & Title */}
             <div className="flex flex-col items-center text-center mb-16">
                 <motion.h2
@@ -43,7 +43,7 @@ function AboutMe() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.1 }}
                     viewport={{ once: true }}
-                    className="text-4xl sm:text-5xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-pink-500 leading-tight"
+                    className="text-4xl sm:text-5xl bg-transparent md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-pink-500 leading-tight"
                 >
                     About Me
                 </motion.h2>

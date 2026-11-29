@@ -6,13 +6,10 @@ import {
     ExternalLink,
     Smartphone,
     Globe,
-    TrendingUp,
     CheckCircle2,
     Maximize2,
     X,
-    Sparkles,
     ArrowRight,
-    Layers,
 } from "lucide-react";
 
 const freelanceProjects = [
@@ -24,7 +21,7 @@ const freelanceProjects = [
         link: "https://8thdaycafe.netlify.app",
         images: Array.from({ length: 9 }, (_, i) => `/freelancing-projects/cafe/cafe-${i + 1}.png`),
         description: "A premium editorial-style website for 8th Day Café, bringing its American café culture and Kolkata presence to life through immersive visuals, thoughtful storytelling, and an elegant digital menu.",
-        businessImpact: [
+        features: [
             { label: "Brand Presence", value: "Dedicated Digital Identity" },
             { label: "Menu Experience", value: "Interactive Digital Menu" },
             { label: "Customer Discovery", value: "Centralised Café Information" },
@@ -45,7 +42,7 @@ const freelanceProjects = [
         link: "https://unevox.netlify.app",
         images: Array.from({ length: 13 }, (_, i) => `/freelancing-projects/unevox/unevox-${i + 1}.png`),
         description: "Designed and developed a complete business website for Unevox Services OPC Pvt. Ltd., a creative media and digital marketing agency. The website showcases its services, brand collaborations, sports campaigns, cultural projects, achievements, and creative portfolio through a distinctive editorial design. Built to establish brand credibility, communicate the agency's capabilities, and turn visitors into potential clients.",
-        businessImpact: [
+        features: [
             { label: "Business Focus", value: "Client Acquisition" },
             { label: "Portfolio", value: "20+ Brands & Companies" },
             { label: "Content Management", value: "Sanity CMS" },
@@ -66,7 +63,7 @@ const freelanceProjects = [
         link: null,
         images: Array.from({ length: 10 }, (_, i) => `/freelancing-projects/farmigo/farmigo-${i + 1}.jpeg`),
         description: "Farmigo is a React Native mobile application built for agricultural e-commerce. Customers can browse products across categories, manage their cart, place orders, make payments, and track their purchases, while sellers can manage products, inventory, and incoming orders through the platform.",
-        businessImpact: [
+        features: [
             {
                 label: "Platform",
                 value: "Mobile Commerce",
@@ -97,7 +94,7 @@ const freelanceProjects = [
         images: Array.from({ length: 16 }, (_, i) => `/freelancing-projects/restaurant/restaurant-${i + 1}.png`),
         description:
             "A sleek, mouth-watering restaurant website engineered to give diners a digital table reservation experience and a zero-commission direct online ordering system.",
-        businessImpact: [
+        features: [
             { label: "Delivery Platform Fees", value: "Saved 30% per order" },
             { label: "Direct Table Bookings", value: "2x Weekend Revenue" },
             { label: "Mobile Visitors", value: "Instant Digital Menu" },
@@ -117,7 +114,7 @@ const freelanceProjects = [
         link: "https://urbanthreadsfashion.netlify.app",
         images: Array.from({ length: 13 }, (_, i) => `/freelancing-projects/clothing/clothing-${i + 1}.png`),
         description: "A self-initiated fashion e-commerce website concept built to demonstrate how a modern clothing brand can present its collections, showcase products, and provide a smooth online shopping experience.",
-        businessImpact: [
+        features: [
             { label: "Project Type", value: "Self-Initiated Concept" },
             { label: "Industry", value: "Fashion & Retail" },
             { label: "Focus", value: "E-Commerce Experience" },
@@ -136,7 +133,7 @@ export default function FreelanceProjects() {
     const [activeTab, setActiveTab] = useState(0);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const [fullscreenImage, setFullscreenImage] = useState(null);
-    const [isAutoPlay, setIsAutoPlay] = useState(true);
+    const closeButtonRef = useRef(null);
 
     const project = freelanceProjects[activeTab];
 
@@ -145,16 +142,25 @@ export default function FreelanceProjects() {
         setCurrentImageIndex(0);
     }, [activeTab]);
 
-    // Auto slide carousel every 4 seconds
     useEffect(() => {
-        if (!isAutoPlay || fullscreenImage) return;
+        if (!fullscreenImage) return undefined;
 
-        const interval = setInterval(() => {
-            setCurrentImageIndex((prev) => (prev + 1) % project.images.length);
-        }, 4000);
+        const previousFocus = document.activeElement;
+        window.requestAnimationFrame(() => closeButtonRef.current?.focus());
+        const closeOnEscape = (event) => {
+            if (event.key === "Escape") setFullscreenImage(null);
+            if (event.key === "Tab") {
+                event.preventDefault();
+                closeButtonRef.current?.focus();
+            }
+        };
 
-        return () => clearInterval(interval);
-    }, [isAutoPlay, project.images.length, fullscreenImage]);
+        window.addEventListener("keydown", closeOnEscape);
+        return () => {
+            window.removeEventListener("keydown", closeOnEscape);
+            previousFocus?.focus?.();
+        };
+    }, [fullscreenImage]);
 
     const handleNextImage = (e) => {
         e?.stopPropagation();
@@ -167,19 +173,10 @@ export default function FreelanceProjects() {
     };
 
     return (
-        <section id="freelance" aria-label="Client Solutions & Business Impact" className="py-12 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto bg-black text-white relative z-10">
+        <section id="freelance" aria-label="Business and product projects" className={`py-12 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto bg-black text-white relative z-10${fullscreenImage ? " client-lightbox-open" : ""}`}>
             {/* Header Badge & Title */}
             <div className="flex flex-col items-center text-center mb-16">
-                <motion.div
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    viewport={{ once: true }}
-                    className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-400 text-xs sm:text-sm font-semibold tracking-wide uppercase mb-4"
-                >
-                    <Sparkles size={14} className="animate-pulse" />
-                    <span>Client Solutions & Business Impact</span>
-                </motion.div>
+                <p className="section-eyebrow">Client and product work</p>
 
                 <motion.h2
                     initial={{ opacity: 0, y: 20 }}
@@ -188,7 +185,7 @@ export default function FreelanceProjects() {
                     viewport={{ once: true }}
                     className="text-4xl sm:text-5xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-pink-500 max-w-4xl leading-tight"
                 >
-                    Work Built for Businesses
+                    Client Solutions & Business Impact
                 </motion.h2>
 
                 <motion.p
@@ -209,6 +206,8 @@ export default function FreelanceProjects() {
                     return (
                         <button
                             key={p.id}
+                            type="button"
+                            aria-pressed={isActive}
                             onClick={() => setActiveTab(idx)}
                             className={`px-5 py-3 rounded-xl font-medium text-sm transition-all duration-300 flex items-center gap-2.5 cursor-pointer border ${
                                 isActive
@@ -217,9 +216,9 @@ export default function FreelanceProjects() {
                             }`}
                         >
                             {p.isApp ? (
-                                <Smartphone size={16} className={isActive ? "text-white" : "text-purple-400"} />
+                                <Smartphone size={16} aria-hidden="true" />
                             ) : (
-                                <Globe size={16} className={isActive ? "text-white" : "text-blue-400"} />
+                                <Globe size={16} aria-hidden="true" />
                             )}
                             <span>{p.title.split("-")[0].trim()}</span>
                         </button>
@@ -233,35 +232,15 @@ export default function FreelanceProjects() {
                 <div className="lg:col-span-7 flex flex-col items-center justify-center relative min-h-[380px] sm:min-h-[460px]">
                     {/* Website Browser Frame Mockup */}
                     {!project.isApp ? (
-                        <div className="w-full max-w-2xl bg-zinc-900 border border-zinc-700/70 rounded-2xl shadow-2xl overflow-hidden group relative">
-                            {/* Browser Top Bar Header */}
-                            <div className="bg-zinc-950 px-4 py-3 border-b border-zinc-800 flex items-center justify-between">
-                                <div className="flex items-center gap-2">
-                                    <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
-                                    <span className="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
-                                    <span className="w-3 h-3 rounded-full bg-green-500/80 inline-block"></span>
-                                </div>
-                                <div className="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-1 text-xs text-gray-400 font-mono flex items-center gap-2 max-w-[220px] sm:max-w-xs truncate">
-                                    <Globe size={12} className="text-blue-400 shrink-0" />
-                                    <span className="truncate">{project.link || "https://client-website.com"}</span>
-                                </div>
-                                <div className="text-xs text-gray-500 font-medium">
-                                    {currentImageIndex + 1} / {project.images.length}
-                                </div>
-                            </div>
-
-                            {/* Image Container Aspect Ratio */}
-                            <div
-                                className="relative aspect-[16/9] w-full bg-zinc-950 overflow-hidden cursor-pointer"
-                                onClick={() => setFullscreenImage(project.images[currentImageIndex])}
-                                onMouseEnter={() => setIsAutoPlay(false)}
-                                onMouseLeave={() => setIsAutoPlay(true)}
-                            >
+                        <div className="w-full max-w-2xl relative">
+                            <div className="relative aspect-[16/9] w-full overflow-hidden">
                                 <AnimatePresence mode="wait">
                                     <motion.img
                                         key={currentImageIndex}
                                         src={project.images[currentImageIndex]}
                                         alt={`${project.title} screenshot ${currentImageIndex + 1}`}
+                                        width="1280"
+                                        height="720"
                                         initial={{ opacity: 0, scale: 0.98 }}
                                         animate={{ opacity: 1, scale: 1 }}
                                         exit={{ opacity: 0, scale: 1.02 }}
@@ -270,14 +249,19 @@ export default function FreelanceProjects() {
                                     />
                                 </AnimatePresence>
 
-                                {/* Zoom Icon Overlay */}
-                                <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity bg-black/70 backdrop-blur-md p-2 rounded-lg text-white text-xs flex items-center gap-1.5 border border-white/10 shadow-lg">
-                                    <Maximize2 size={14} />
-                                    <span>Expand</span>
-                                </div>
+                                <button
+                                    type="button"
+                                    className="image-expand"
+                                    aria-label={`Open screenshot ${currentImageIndex + 1} for ${project.title}`}
+                                    onClick={() => setFullscreenImage(project.images[currentImageIndex])}
+                                >
+                                    <Maximize2 size={14} aria-hidden="true" />
+                                    <span>Open image</span>
+                                </button>
 
                                 {/* Slider Navigation Arrows */}
                                 <button
+                                    type="button"
                                     onClick={handlePrevImage}
                                     aria-label="Previous screenshot"
                                     className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/60 hover:bg-blue-600 text-white border border-white/10 transition-all cursor-pointer opacity-80 hover:opacity-100 shadow-lg"
@@ -285,6 +269,7 @@ export default function FreelanceProjects() {
                                     <ChevronLeft size={20} />
                                 </button>
                                 <button
+                                    type="button"
                                     onClick={handleNextImage}
                                     aria-label="Next screenshot"
                                     className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/60 hover:bg-blue-600 text-white border border-white/10 transition-all cursor-pointer opacity-80 hover:opacity-100 shadow-lg"
@@ -303,16 +288,15 @@ export default function FreelanceProjects() {
 
                             {/* Phone Screen aspect-[9/19] */}
                             <div
-                                className="relative aspect-[9/19] w-full bg-black overflow-hidden cursor-pointer pt-4"
-                                onClick={() => setFullscreenImage(project.images[currentImageIndex])}
-                                onMouseEnter={() => setIsAutoPlay(false)}
-                                onMouseLeave={() => setIsAutoPlay(true)}
+                                className="relative aspect-[9/19] w-full bg-black overflow-hidden pt-4"
                             >
                                 <AnimatePresence mode="wait">
                                     <motion.img
                                         key={currentImageIndex}
                                         src={project.images[currentImageIndex]}
                                         alt={`${project.title} screenshot ${currentImageIndex + 1}`}
+                                        width="390"
+                                        height="844"
                                         initial={{ opacity: 0, scale: 0.98 }}
                                         animate={{ opacity: 1, scale: 1 }}
                                         exit={{ opacity: 0, scale: 1.02 }}
@@ -321,13 +305,19 @@ export default function FreelanceProjects() {
                                     />
                                 </AnimatePresence>
 
-                                {/* Zoom Overlay */}
-                                <div className="absolute top-7 right-3 opacity-0 group-hover:opacity-100 transition-opacity bg-black/70 backdrop-blur-md p-2 rounded-lg text-white text-xs flex items-center gap-1 border border-white/10 shadow-lg z-30">
-                                    <Maximize2 size={12} />
-                                </div>
+                                <button
+                                    type="button"
+                                    className="image-expand image-expand-phone"
+                                    aria-label={`Open screenshot ${currentImageIndex + 1} for ${project.title}`}
+                                    onClick={() => setFullscreenImage(project.images[currentImageIndex])}
+                                >
+                                    <Maximize2 size={14} aria-hidden="true" />
+                                    <span>Open image</span>
+                                </button>
 
                                 {/* Slider Navigation Arrows */}
                                 <button
+                                    type="button"
                                     onClick={handlePrevImage}
                                     aria-label="Previous screenshot"
                                     className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/70 hover:bg-purple-600 text-white border border-white/10 transition-all cursor-pointer z-30 shadow-lg"
@@ -335,6 +325,7 @@ export default function FreelanceProjects() {
                                     <ChevronLeft size={18} />
                                 </button>
                                 <button
+                                    type="button"
                                     onClick={handleNextImage}
                                     aria-label="Next screenshot"
                                     className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/70 hover:bg-purple-600 text-white border border-white/10 transition-all cursor-pointer z-30 shadow-lg"
@@ -355,8 +346,11 @@ export default function FreelanceProjects() {
                         {project.images.map((img, idx) => (
                             <button
                                 key={idx}
+                                type="button"
                                 onClick={() => setCurrentImageIndex(idx)}
-                                className={`relative rounded-lg overflow-hidden border transition-all cursor-pointer shrink-0 ${
+                                aria-pressed={currentImageIndex === idx}
+                                aria-label={`Show screenshot ${idx + 1} of ${project.title}`}
+                                className={`screenshot-thumb relative rounded-lg overflow-hidden border transition-all cursor-pointer shrink-0 ${
                                     project.isApp ? "w-10 h-16" : "w-16 h-10"
                                 } ${
                                     currentImageIndex === idx
@@ -364,7 +358,7 @@ export default function FreelanceProjects() {
                                         : "border-zinc-800 opacity-50 hover:opacity-100"
                                 }`}
                             >
-                                <img src={img} alt={`${project.title} preview thumbnail ${idx + 1}`} loading="lazy" className="w-full h-full object-cover" />
+                                <img src={img} alt="" width="128" height="72" loading="lazy" className="w-full h-full object-cover" />
                             </button>
                         ))}
                     </div>
@@ -391,11 +385,10 @@ export default function FreelanceProjects() {
                         {/* Business Impact Metrics Grid */}
                         <div className="mb-6">
                             <h4 className="text-xs uppercase font-semibold text-gray-400 tracking-wider mb-3 flex items-center gap-1.5">
-                                <TrendingUp size={14} className="text-green-400" />
-                                Key Business Impact & Results
+                                Project features
                             </h4>
-                            <div className="grid grid-cols-3 gap-2.5">
-                                {project.businessImpact.map((item, idx) => (
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                {project.features.map((item, idx) => (
                                     <div
                                         key={idx}
                                         className="bg-zinc-950/80 border border-zinc-800/80 rounded-xl p-3 text-center flex flex-col justify-center"
@@ -455,6 +448,7 @@ export default function FreelanceProjects() {
             {/* Project Prev / Next Navigation */}
             <div className="flex items-center justify-between mt-6 pt-5 border-t border-zinc-800/60">
                 <button
+                    type="button"
                     onClick={() => setActiveTab((prev) => Math.max(prev - 1, 0))}
                     disabled={activeTab === 0}
                     className={`flex items-center gap-2.5 px-5 py-2.5 rounded-xl font-medium text-sm border transition-all duration-300 cursor-pointer ${
@@ -467,22 +461,23 @@ export default function FreelanceProjects() {
                     <span>Previous</span>
                 </button>
 
-                <div className="flex items-center gap-2">
+                <div className="project-tab-dots" role="group" aria-label="Choose client project">
                     {freelanceProjects.map((_, idx) => (
                         <button
                             key={idx}
+                            type="button"
                             onClick={() => setActiveTab(idx)}
-                            className={`transition-all duration-300 rounded-full cursor-pointer ${
-                                activeTab === idx
-                                    ? "w-6 h-2 bg-blue-500"
-                                    : "w-2 h-2 bg-zinc-700 hover:bg-zinc-500"
-                            }`}
+                            aria-pressed={activeTab === idx}
+                            className="project-tab-dot"
                             aria-label={`Go to project ${idx + 1}`}
-                        />
+                        >
+                            <span aria-hidden="true" className={activeTab === idx ? "is-active" : ""} />
+                        </button>
                     ))}
                 </div>
 
                 <button
+                    type="button"
                     onClick={() => setActiveTab((prev) => Math.min(prev + 1, freelanceProjects.length - 1))}
                     disabled={activeTab === freelanceProjects.length - 1}
                     className={`flex items-center gap-2.5 px-5 py-2.5 rounded-xl font-medium text-sm border transition-all duration-300 cursor-pointer ${
@@ -529,20 +524,28 @@ export default function FreelanceProjects() {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md p-4 sm:p-10 flex items-center justify-center cursor-zoom-out"
-                        onClick={() => setFullscreenImage(null)}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={`Screenshot preview for ${project.title}`}
                     >
                         <button
+                            ref={closeButtonRef}
+                            type="button"
+                            aria-label="Close screenshot preview"
                             onClick={() => setFullscreenImage(null)}
                             className="absolute top-6 right-6 p-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white cursor-pointer transition-colors z-50"
                         >
-                            <X size={24} />
+                            <X size={24} aria-hidden="true" />
                         </button>
                         <motion.img
                             initial={{ scale: 0.9 }}
                             animate={{ scale: 1 }}
                             exit={{ scale: 0.9 }}
                             src={fullscreenImage}
-                            alt="Fullscreen view"
+                            alt={`Full-size screenshot ${currentImageIndex + 1} of ${project.title}`}
+                            width={project.isApp ? 390 : 1280}
+                            height={project.isApp ? 844 : 720}
+                            style={{ aspectRatio: project.isApp ? "9 / 19" : "16 / 9" }}
                             className="max-w-full max-h-full object-contain rounded-xl shadow-2xl border border-white/10"
                         />
                     </motion.div>

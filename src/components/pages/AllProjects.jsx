@@ -72,7 +72,7 @@ const projectsData = [
     {
         title: "SpotMe - Photo Discovery",
         points: [
-            "Built an AI-powered event photo discovery platform for weddings, college events, concerts, conferences, and other large gatherings.",
+            "Built an event photo discovery platform with face-based matching for weddings, college events, concerts, and conferences.",
             "Implemented face-based photo matching that allows guests to upload a selfie and discover their photos from large event collections.",
             "Built event-based photo management, paginated galleries, personalized collections, photo downloads, and controlled guest access.",
             "Allowed guests to access shared events without creating an account while maintaining privacy and personalized photo collections.",
@@ -87,7 +87,7 @@ const projectsData = [
         points: [
             "Built a real-time multiplayer quiz platform where participants can join using a shared game code.",
             "Implemented live question synchronization and instant score updates using WebSockets.",
-            "Designed separate host and participant interfaces for seamless quiz management.",
+            "Designed separate host and participant interfaces for managing live quizzes.",
             "Supports multiple players participating simultaneously with real-time leaderboard updates.",
         ],
         tech: ["React.js", "Express.js", "MongoDB", "Socket.io"],
@@ -131,9 +131,9 @@ const projectsData = [
     {
         title: "Express Starter Kit",
         points: [
-            "Built a CLI tool that scaffolds production-ready Express.js backend projects through an interactive setup process.",
+            "Built a CLI tool that scaffolds Express.js backends through an interactive setup process.",
             "Supports configurable authentication (JWT/Clerk), database integration (MongoDB/Mongoose or PostgreSQL/Prisma), Redis/Valkey caching, Zod validation, file upload utilities, Docker Compose generation, and a preconfigured MVC architecture.",
-            "Automatically installs dependencies, generates project files based on user selections, and eliminates repetitive backend setup to accelerate development.",
+            "Generates project files and installs the dependencies selected during setup.",
         ],
         tech: ["Node.js"],
         github: "https://github.com/avishek0769/express-starter-kit",
@@ -177,7 +177,7 @@ const projectsData = [
     {
         title: "Welli - Mental Health Wellness",
         points: [
-            "Built a mental health support platform featuring an AI-powered chatbot, anonymous peer-to-peer messaging, and a moderated community forum for emotional support.",
+            "Built a mental health support platform with an AI chatbot, anonymous peer-to-peer messaging, and a moderated community forum.",
             "Implemented secure user authentication, real-time communication, discussion forums, and wellness-focused features to help users connect and seek support in a safe environment.",
             "Developed as a team project for Smart India Hackathon 2025, focusing on making mental health resources more accessible through technology.",
         ],
@@ -219,21 +219,21 @@ const AllProjects = () => {
                 schema={projectsSchema}
             />
             <div className="min-h-screen pt-24 px-4 sm:px-6 md:px-12 lg:px-24 pb-12 bg-black text-white w-full max-w-full overflow-x-hidden">
-                <motion.h2
+                <motion.h1
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.1 }}
                     viewport={{ once: true }}
                     className="text-4xl sm:text-5xl md:text-6xl mb-10 font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-pink-500 leading-tight"
                 >
-                    All Projects
-                </motion.h2>
+                    All projects
+                </motion.h1>
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
                     {projectsData.map((project, index) => (
                         <article key={index} className="bg-neutral-900 border border-neutral-800 rounded-xl p-6 hover:border-neutral-600 transition-colors flex flex-col justify-between">
                             <div>
                                 <h2 className="text-2xl font-bold mb-3">{project.title}</h2>
-                                <ul className="list-disc pl-5 mb-4 text-gray-400 text-xs md:text-sm space-y-1.5 min-h-[9rem] max-h-[12rem] overflow-y-auto pr-2 custom-scrollbar">
+                                <ul className="list-disc pl-5 mb-4 text-gray-400 text-sm space-y-1.5">
                                     {project.points && project.points.map((point, i) => (
                                         <li key={i}>{point}</li>
                                     ))}

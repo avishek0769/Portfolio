@@ -1,4 +1,4 @@
-import { Sparkles, Github, ExternalLink, Copy, Check, KeyRound } from "lucide-react";
+import { Github, ExternalLink, Copy, Check, KeyRound } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { Timeline } from "../ui/timeline";
@@ -72,7 +72,7 @@ const projectsData = [
     {
         title: "SpotMe - Photo Discovery",
         points: [
-            "Built an AI-powered event photo discovery platform for weddings, college events, concerts, conferences, and other large gatherings.",
+            "Built an event photo discovery platform with face-based matching for weddings, college events, concerts, and conferences.",
             "Implemented face-based photo matching that allows guests to upload a selfie and discover their photos from large event collections.",
             "Built event-based photo management, paginated galleries, personalized collections, photo downloads, and controlled guest access.",
             "Allowed guests to access shared events without creating an account while maintaining privacy and personalized photo collections.",
@@ -87,11 +87,16 @@ const projectsData = [
 // ── Copy button ──────────────────────────────────────────────────────────────
 function CopyButton({ value, label }) {
     const [copied, setCopied] = useState(false);
-    const handle = () => {
-        navigator.clipboard.writeText(value).then(() => {
+    const [copyError, setCopyError] = useState(false);
+    const handle = async () => {
+        try {
+            await navigator.clipboard.writeText(value);
             setCopied(true);
-            setTimeout(() => setCopied(false), 2000);
-        });
+            setCopyError(false);
+            window.setTimeout(() => setCopied(false), 2000);
+        } catch {
+            setCopyError(true);
+        }
     };
     return (
         <div className="flex items-center justify-between gap-3 bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 rounded-xl px-4 py-2.5 transition-colors">
@@ -101,7 +106,8 @@ function CopyButton({ value, label }) {
             </div>
             <button
                 onClick={handle}
-                title={`Copy ${label}`}
+                type="button"
+                aria-label={copied ? `${label} copied` : `Copy ${label}`}
                 className={`p-2 rounded-lg border transition-all flex items-center justify-center cursor-pointer ${
                     copied
                         ? "bg-green-500/10 border-green-500/30 text-green-400"
@@ -109,7 +115,11 @@ function CopyButton({ value, label }) {
                 }`}
             >
                 {copied ? <Check size={13} /> : <Copy size={13} />}
+                <span className="text-xs">{copied ? "Copied" : copyError ? "Select and copy" : ""}</span>
             </button>
+            <span className="sr-only" role="status" aria-live="polite">
+                {copied ? `${label} copied.` : copyError ? `Could not copy ${label}. Select the text to copy it.` : ""}
+            </span>
         </div>
     );
 }
@@ -119,19 +129,7 @@ export function Projects() {
     return (
         <section id="projects" aria-label="Featured Projects" className="w-full py-20 px-4 sm:px-6 md:px-10 max-w-5xl mx-auto">
 
-            {/* ── Header ── */}
             <div className="flex flex-col items-center text-center mb-12">
-                <motion.div
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    viewport={{ once: true }}
-                    className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-400 text-xs sm:text-sm font-semibold tracking-wide uppercase mb-4"
-                >
-                    <Sparkles size={14} className="animate-pulse" />
-                    <span>Engineering &amp; Exploration</span>
-                </motion.div>
-
                 <motion.h2
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -149,8 +147,7 @@ export function Projects() {
                     viewport={{ once: true }}
                     className="text-gray-400 text-base sm:text-lg max-w-3xl mt-4 leading-relaxed"
                 >
-                    Beyond client work, these are the products and systems I've built to explore engineering challenges,
-                    experiment with new technologies, and push my understanding of software development.
+                    Beyond client work, these are the products and systems I've built to explore engineering challenges, experiment with new technologies, and push my understanding of software development.
                 </motion.p>
             </div>
 

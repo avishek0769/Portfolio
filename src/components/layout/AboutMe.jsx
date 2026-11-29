@@ -1,5 +1,5 @@
 import React from "react";
-import { Sparkles, Terminal, BookOpen, Compass } from "lucide-react";
+import { Terminal, BookOpen } from "lucide-react";
 import { motion } from "motion/react";
 
 function AboutMe() {
@@ -55,8 +55,7 @@ function AboutMe() {
                     viewport={{ once: true }}
                     className="text-gray-400 text-base sm:text-lg max-w-2xl mt-4 leading-relaxed"
                 >
-                    Passionate about building scalable systems, intuitive applications, and solving real engineering
-                    problems.
+                    Passionate about building scalable systems, intuitive applications, and solving real engineering problems.
                 </motion.p>
             </div>
 

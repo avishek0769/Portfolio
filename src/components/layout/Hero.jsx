@@ -1,99 +1,63 @@
-import React, { useEffect, useState } from "react";
-import { Vortex } from "../ui/vortex";
-import { TypewriterEffect } from "../ui/typewriter-effect";
-import { motion } from "motion/react";
+const ASCII_FIELD = createAsciiField();
+
+function createAsciiField() {
+    const rows = 29;
+    const columns = 70;
+    const tones = " .,:;+=*#%@";
+
+    return Array.from({ length: rows }, (_, row) => {
+        const y = (row / (rows - 1) - 0.5) * 2;
+
+        return Array.from({ length: columns }, (_, column) => {
+            const x = (column / (columns - 1) - 0.5) * 2;
+            const radius = Math.sqrt((x + 0.08) ** 2 * 1.25 + (y - 0.02) ** 2 * 0.88);
+            const contour = Math.sin(radius * 27 + Math.sin(x * 5 + y * 3) * 1.2);
+            const fold = Math.cos(x * 8 - y * 4.5) * 0.18;
+            const intensity = (contour + fold + 1.18) / 2.36;
+
+            if (intensity < 0.37) return " ";
+
+            const tone = Math.min(tones.length - 1, Math.floor(intensity * tones.length));
+            return tones[tone];
+        }).join("");
+    }).join("\n");
+}
 
 export function Hero() {
-    const [showTypeWriter, setShowTypeWriter] = useState(false)
-
-    useEffect(() => {
-        setTimeout(() => {
-            setShowTypeWriter(true)
-        }, 700);
-    }, [])
-
-
-    const words = [
-        {
-            text: "Turning\u00A0",
-            className: "text-white text-3xl md:text-6xl font-bold"
-        },
-        {
-            text: " Concepts\u00A0",
-            className: "text-blue-500 text-3xl md:text-6xl font-bold",
-        },
-        {
-            text: "into\u00A0",
-            className: "text-white text-3xl md:text-6xl font-bold",
-        },
-        {
-            text: "Systems.",
-            className: "text-pink-500 text-3xl md:text-6xl font-bold",
-        },
-    ];
-
     return (
-        <section id="hero" aria-label="Hero Introduction" className="w-full h-screen overflow-hidden bg-black">
-            <Vortex
-                particleCount={800}
-                backgroundColor="transparent"
-                rangeY={300}
-                className="flex items-center justify-center w-full h-full"
-            >
-                <div className="w-full max-w-4xl mx-auto px-6 md:px-12 flex flex-col justify-center items-center text-center z-10">
+        <section id="hero" className="hero-section" aria-labelledby="hero-title">
+            <figure className="hero-ascii" aria-hidden="true">
+                <pre>{ASCII_FIELD}</pre>
+            </figure>
 
-                    {/* Name and Role */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.3, duration: 0.5 }}
-                    >
-                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4 tracking-tight">
-                            Avishek Adhikary
-                        </h1>
-                        <p className="text-gray-400 text-xl md:text-2xl font-light tracking-wide mb-6">
-                            Full Stack Developer
-                        </p>
-                    </motion.div>
+            <div className="hero-inner">
+                <p className="hero-kicker">
+                    Avishek Adhikary <span className="hero-kicker-divider">/</span> Full stack developer
+                    <span className="hero-kicker-divider">/</span> Kolkata, India
+                </p>
 
-                    {/* Typewriter Effect & Crawler Accessible Fallback */}
-                    <div className="min-h-16 flex items-center justify-center lg:w-[65rem] md:w-[45rem] mb-6 mt-6">
-                        <span className="sr-only">Turning Concepts into Systems.</span>
-                        {showTypeWriter && <TypewriterEffect words={words} className="text-center" />}
-                    </div>
+                <h1 id="hero-title">
+                    <span>From interface</span>
+                    <span className="hero-title-second">to infrastructure.</span>
+                </h1>
 
-                    {/* Introduction Subtext */}
-                    <motion.p
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 1.5, duration: 1 }}
-                        className="text-gray-300 max-w-xl text-base md:text-lg leading-relaxed"
-                    >
-                        I build reliable web and mobile applications for businesses, and users.
-                    </motion.p>
+                <p className="hero-summary">
+                    Full stack developer building web products across the screen, the services behind it, and the data underneath.
+                </p>
 
-                    {/* CTA Buttons */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 2, duration: 0.5 }}
-                        className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-8 sm:mt-10 w-full sm:w-auto px-4 sm:px-0"
-                    >
-                        <a
-                            href="#contact"
-                            className="w-full max-w-xs sm:max-w-none sm:w-auto text-center px-6 sm:px-8 py-3 bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white rounded-full text-sm sm:text-base font-medium transition-all shadow-lg shadow-blue-600/20"
-                        >
-                            Let's discuss a project
-                        </a>
-                        <a
-                            href="#freelance"
-                            className="w-full max-w-xs sm:max-w-none sm:w-auto text-center px-6 sm:px-8 py-3 bg-transparent border border-white/20 hover:bg-white/10 active:scale-[0.98] text-white rounded-full text-sm sm:text-base font-medium transition-all"
-                        >
-                            View my work
-                        </a>
-                    </motion.div>
+                <div className="hero-actions">
+                    <a className="hero-action hero-action-primary" href="#projects">See selected projects</a>
+                    <a className="hero-action hero-action-secondary" href="mailto:avishekadhikary42@gmail.com">Email Avishek</a>
                 </div>
-            </Vortex>
+
+                <div className="hero-stack" aria-label="Selected technologies">
+                    <span className="hero-stack-label">Across the stack</span>
+                    <span>React</span>
+                    <span>Node.js</span>
+                    <span>PostgreSQL</span>
+                    <span>WebRTC</span>
+                </div>
+            </div>
         </section>
     );
 }

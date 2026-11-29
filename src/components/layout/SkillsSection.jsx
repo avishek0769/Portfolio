@@ -6,28 +6,28 @@ function SkillsSection() {
     const skillCategories = [
         {
             title: "Backend Development",
-            icon: <Server className="w-5 h-5 text-cyan-500" />,
+            icon: <Server className="w-5 h-5" />,
             textColor: "text-cyan-300",
             badgeBg: "bg-cyan-500/10 border-cyan-500/25",
             skills: ["Node.js", "Express.js", "Python", "FastAPI", "REST APIs", "WebSockets (Socket.io)", "GraphQL", "gRPC", "MongoDB", "PostgreSQL", "Redis"]
         },
         {
             title: "Frontend Development",
-            icon: <Layout className="w-5 h-5 text-purple-500" />,
+            icon: <Layout className="w-5 h-5" />,
             textColor: "text-purple-300",
             badgeBg: "bg-purple-500/10 border-purple-500/25",
             skills: ["JavaScript", "TypeScript", "React.js", "React Native", "Next.js", "Tailwind CSS"]
         },
         {
             title: "Cloud & DevOps",
-            icon: <Terminal className="w-5 h-5 text-pink-500" />,
+            icon: <Terminal className="w-5 h-5" />,
             textColor: "text-pink-300",
             badgeBg: "bg-pink-500/10 border-pink-500/25",
             skills: ["AWS", "Nginx", "Docker", "CI/CD", "Linux (CLI)"]
         },
         {
-            title: "AI & Intelligent Systems",
-            icon: <Brain className="w-5 h-5 text-orange-500" />,
+            title: "AI & Retrieval Systems",
+            icon: <Brain className="w-5 h-" />,
             textColor: "text-orange-300",
             badgeBg: "bg-orange-500/10 border-orange-500/25",
             skills: ["OpenAI SDK", "Agent SDK", "RAG", "Vector DB", "Graph memory (Neo4j)", "LangChain", "LangGraph"]

@@ -5,7 +5,7 @@ import {
     Twitter,
     Github,
     Linkedin,
-    Sparkles,
+    AtSign,
     ArrowUpRight,
     Copy,
     Check,
@@ -14,12 +14,17 @@ import { motion } from "motion/react";
 
 function Contact() {
     const [copied, setCopied] = useState(false);
+    const [copyError, setCopyError] = useState(false);
 
-    const handleCopyEmail = () => {
-        navigator.clipboard.writeText("avishekadhikary42@gmail.com").then(() => {
+    const handleCopyEmail = async () => {
+        try {
+            await navigator.clipboard.writeText("avishekadhikary42@gmail.com");
             setCopied(true);
-            setTimeout(() => setCopied(false), 2000);
-        });
+            setCopyError(false);
+            window.setTimeout(() => setCopied(false), 2000);
+        } catch {
+            setCopyError(true);
+        }
     };
 
     const socials = [
@@ -56,7 +61,7 @@ function Contact() {
                     viewport={{ once: true }}
                     className="text-4xl sm:text-5xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-pink-500 leading-tight"
                 >
-                    Get in Touch
+                    Get in touch
                 </motion.h2>
 
                 <motion.p
@@ -92,7 +97,9 @@ function Contact() {
 
                     <div className="flex items-center justify-center sm:justify-end gap-2.5 w-full sm:w-auto">
                         <button
+                            type="button"
                             onClick={handleCopyEmail}
+                            aria-label={copyError ? "Select the email address to copy it" : "Copy email address"}
                             className={`px-4 py-2 rounded-xl border text-xs font-medium transition-all flex items-center gap-2 cursor-pointer ${
                                 copied
                                     ? "bg-green-500/10 border-green-500/30 text-green-400"
@@ -100,19 +107,20 @@ function Contact() {
                             }`}
                         >
                             {copied ? <Check size={14} /> : <Copy size={14} />}
-                            <span>{copied ? "Copied" : "Copy Email"}</span>
+                            <span>{copied ? "Copied" : copyError ? "Select email" : "Copy Email"}</span>
                         </button>
 
                         <a
                             href="mailto:avishekadhikary42@gmail.com"
-                            target="_blank"
-                            rel="noopener noreferrer"
                             className="px-4 py-2 rounded-xl bg-blue-600/80 hover:bg-blue-600 border border-blue-500/40 text-white text-xs font-medium transition-all flex items-center gap-1.5"
                         >
                             <span>Send Email</span>
                             <ArrowUpRight size={14} />
                         </a>
                     </div>
+                    <span className="sr-only" role="status" aria-live="polite">
+                        {copied ? "Email address copied." : copyError ? "Could not copy the email address. Select the address to copy it." : ""}
+                    </span>
                 </div>
 
                 {/* Row 2: Location */}
@@ -136,7 +144,7 @@ function Contact() {
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-6 border-b border-zinc-800/80">
                     <div className="flex items-center justify-center sm:justify-start gap-3.5 shrink-0 w-full sm:w-auto">
                         <div className="p-2.5 rounded-xl bg-pink-500/10 border border-pink-500/20 text-pink-400 shrink-0">
-                            <Sparkles size={18} />
+                            <AtSign size={18} aria-hidden="true" />
                         </div>
                         <div className="text-left">
                             <p className="text-xs uppercase tracking-wider font-semibold text-gray-500">Socials &amp; Profiles</p>
@@ -172,7 +180,7 @@ function Contact() {
             >
                 <div>
                     <h3 className="text-lg sm:text-xl font-bold text-white mb-1">
-                        Ready to start a conversation?
+                        Discuss a role, client project, or collaboration.
                     </h3>
                     <p className="text-sm text-gray-400">
                         Connect with me directly on LinkedIn or drop an email anytime.
@@ -185,7 +193,7 @@ function Contact() {
                     className="w-full sm:w-auto justify-center shrink-0 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-xl font-semibold text-sm transition-all shadow-lg shadow-blue-600/25 flex items-center gap-2"
                 >
                     <Linkedin size={16} />
-                    <span>Say Hello on LinkedIn</span>
+                    <span>Message me on LinkedIn</span>
                     <ArrowUpRight size={16} />
                 </a>
             </motion.div>

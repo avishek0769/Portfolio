@@ -69,7 +69,7 @@ function Navbar() {
                 aria-label="Main navigation"
             >
                 <a
-                    className="inline-flex flex-none min-h-[44px] items-center text-paper text-[0.97rem] font-semibold tracking-[-0.02em] no-underline hover:text-accent cursor-pointer transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+                    className="inline-flex flex-none min-h-[44px] items-center text-paper text-[0.97rem] font-semibold tracking-[-0.02em] no-underline hover:text-highlight cursor-pointer transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px]"
                     href="/#hero"
                     onClick={(event) => followLink(event, "/#hero")}
                 >
@@ -82,7 +82,7 @@ function Navbar() {
                             <a
                                 href={link.href}
                                 onClick={(event) => followLink(event, link.href)}
-                                className="inline-flex min-h-[44px] items-center px-[0.65rem] py-[0.55rem] text-muted text-[0.84rem] no-underline hover:text-accent hover:underline underline-offset-[0.22em] cursor-pointer transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+                                className="inline-flex min-h-[44px] items-center px-[0.65rem] py-[0.55rem] text-muted text-[0.84rem] no-underline hover:text-highlight hover:underline underline-offset-[0.22em] cursor-pointer transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px]"
                             >
                                 {link.name}
                             </a>

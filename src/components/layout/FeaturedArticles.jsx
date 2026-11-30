@@ -45,7 +45,7 @@ export const FeaturedArticles = () => (
                     href="https://medium.com/@avishekadhikary"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-[0.45rem] text-accent text-[0.9rem] font-semibold no-underline hover:underline underline-offset-[0.22em] cursor-pointer transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+                    className="inline-flex min-h-[44px] items-center gap-[0.45rem] text-accent text-[0.9rem] font-semibold no-underline hover:text-highlight hover:underline underline-offset-[0.22em] cursor-pointer transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px]"
                 >
                     All writing on Medium <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
@@ -62,20 +62,20 @@ export const FeaturedArticles = () => (
                         >
                             <p className="m-0 text-muted font-mono text-[0.72rem] leading-[1.5] max-[760px]:col-span-full">
                                 {article.platform}{" "}
-                                <span aria-hidden="true" className="text-accent">
+                                <span aria-hidden="true" className="text-highlight">
                                     /
                                 </span>{" "}
                                 {article.date}
                             </p>
                             <div className="max-[760px]:min-w-0">
-                                <h3 className="m-0 text-paper text-balance text-[clamp(1.1rem,1.7vw,1.4rem)] font-semibold leading-[1.3] group-hover:text-accent">
+                                <h3 className="m-0 text-paper text-balance text-[clamp(1.1rem,1.7vw,1.4rem)] font-semibold leading-[1.3] group-hover:text-highlight">
                                     {article.title}
                                 </h3>
                                 <p className="max-w-[38rem] mt-[0.55rem] mb-0 text-muted text-[0.92rem] max-[760px]:text-[0.87rem] leading-[1.55]">
                                     {article.excerpt}
                                 </p>
                             </div>
-                            <span className="inline-flex min-h-[44px] items-center gap-[0.35rem] text-accent text-[0.8rem] font-semibold whitespace-nowrap">
+                            <span className="inline-flex min-h-[44px] items-center gap-[0.35rem] text-accent group-hover:text-highlight text-[0.8rem] font-semibold whitespace-nowrap">
                                 Read article <ArrowUpRight size={16} aria-hidden="true" />
                             </span>
                         </a>

@@ -23,7 +23,7 @@ function App() {
                     <p className="m-0">© {new Date().getFullYear()} Avishek Adhikary</p>
                     <a
                         href="/#hero"
-                        className="inline-flex min-h-[44px] items-center text-accent no-underline hover:underline underline-offset-[0.22em] cursor-pointer transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+                        className="inline-flex min-h-[44px] items-center text-accent no-underline hover:text-highlight hover:underline underline-offset-[0.22em] cursor-pointer transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px]"
                     >
                         Back to top
                     </a>

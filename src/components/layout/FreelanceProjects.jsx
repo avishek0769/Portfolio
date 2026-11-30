@@ -186,7 +186,7 @@ export default function FreelanceProjects() {
         >
             {/* Header Badge & Title */}
             <div className="flex flex-col items-center text-center mb-16">
-                <p className="m-0 mb-[0.9rem] text-accent font-mono text-[0.76rem] tracking-[0.04em] uppercase">
+                <p className="m-0 mb-[0.9rem] text-highlight font-mono text-[0.76rem] tracking-[0.04em] uppercase">
                     Client and product work
                 </p>
 
@@ -224,7 +224,7 @@ export default function FreelanceProjects() {
                             onClick={() => setActiveTab(idx)}
                             className={`min-w-[44px] min-h-[44px] px-5 py-3 rounded-[5px] font-medium text-sm transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px hover:not-disabled:border-accent focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] flex items-center gap-2.5 cursor-pointer border ${
                                 isActive
-                                    ? "bg-accent border-line text-ink scale-[1.02]"
+                                    ? "bg-accent border-accent text-ink hover:bg-highlight hover:border-highlight scale-[1.02]"
                                     : "bg-surface border-zinc-800 text-muted hover:text-paper hover:bg-surface"
                             }`}
                         >
@@ -411,7 +411,7 @@ export default function FreelanceProjects() {
                                         key={idx}
                                         className="bg-surface border border-zinc-800/80 rounded-xl p-3 text-center flex flex-col justify-center"
                                     >
-                                        <span className="text-sm sm:text-base font-extrabold text-accent">
+                                        <span className="text-sm sm:text-base font-extrabold text-highlight">
                                             {item.value}
                                         </span>
                                         <span className="text-[10px] sm:text-xs text-muted mt-0.5 leading-tight">
@@ -426,7 +426,7 @@ export default function FreelanceProjects() {
                         <div className="space-y-2.5 mb-8">
                             {project.benefits.map((b, idx) => (
                                 <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-muted">
-                                    <CheckCircle2 size={16} className="text-accent shrink-0 mt-0.5" />
+                                    <CheckCircle2 size={16} className="text-highlight shrink-0 mt-0.5" />
                                     <span>{b}</span>
                                 </div>
                             ))}
@@ -440,7 +440,7 @@ export default function FreelanceProjects() {
                                 href={project.link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="w-full sm:w-auto min-h-[44px] px-6 py-3 bg-accent hover:bg-accent-soft text-ink rounded-[5px] font-medium text-sm transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px hover:underline underline-offset-[0.22em] focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] flex items-center justify-center gap-2 cursor-pointer"
+                                className="w-full sm:w-auto min-h-[44px] px-6 py-3 bg-accent hover:bg-highlight border border-accent hover:border-highlight text-ink rounded-[5px] font-medium text-sm transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px hover:underline underline-offset-[0.22em] focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] flex items-center justify-center gap-2 cursor-pointer"
                             >
                                 <ExternalLink size={16} />
                                 <span>Visit Live Business Site</span>
@@ -491,7 +491,7 @@ export default function FreelanceProjects() {
                         >
                             <span
                                 aria-hidden="true"
-                                className={`h-2 rounded-full ${activeTab === idx ? "w-5 bg-accent" : "w-2 bg-[#7a7263]"}`}
+                                className={`h-2 rounded-full ${activeTab === idx ? "w-5 bg-highlight" : "w-2 bg-[#7a7263]"}`}
                             />
                         </button>
                     ))}
@@ -531,7 +531,7 @@ export default function FreelanceProjects() {
                 </div>
                 <a
                     href="#contact"
-                    className="min-h-[44px] shrink-0 px-8 py-4 bg-white text-black hover:bg-gray-100 rounded-[5px] font-bold text-sm sm:text-base transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px hover:underline underline-offset-[0.22em] focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] flex items-center gap-2 cursor-pointer"
+                    className="min-h-[44px] shrink-0 px-8 py-4 bg-white text-black hover:bg-highlight rounded-[5px] font-bold text-sm sm:text-base transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px hover:underline underline-offset-[0.22em] focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] flex items-center gap-2 cursor-pointer"
                 >
                     <span>Let's discuss a project</span>
                     <ArrowRight size={18} />

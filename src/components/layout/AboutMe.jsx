@@ -75,7 +75,7 @@ function AboutMe() {
                 >
                     <div className="space-y-4">
                         <div className="flex items-center gap-2 text-sm uppercase tracking-[0.04em] font-semibold text-accent mb-6">
-                            <Terminal size={14} />
+                            <Terminal size={14} className="text-highlight" />
                             <span>Who I Am</span>
                         </div>
 
@@ -119,7 +119,7 @@ function AboutMe() {
                 >
                     <div>
                         <div className="flex items-center gap-2 text-sm uppercase tracking-[0.04em] font-semibold text-accent mb-6">
-                            <BookOpen size={14} />
+                            <BookOpen size={14} className="text-highlight" />
                             <span>My Story</span>
                         </div>
 
@@ -129,7 +129,7 @@ function AboutMe() {
                                     {/* Spine connector */}
                                     <div className="flex flex-col items-center">
                                         <div
-                                            className={`w-3.5 h-3.5 rounded-full bg-surface border-2 ${item.borderColor} shrink-0 mt-1`}
+                                            className={`w-3.5 h-3.5 rounded-full bg-surface border-2 border-highlight/70 shrink-0 mt-1`}
                                         />
                                         {idx < arr.length - 1 && <div className="w-[2px] flex-1 bg-surface mt-1" />}
                                     </div>

@@ -164,7 +164,7 @@ export function Projects() {
                 className="mb-10 rounded-2xl border border-zinc-800/80 bg-surface p-5 flex flex-col sm:flex-row sm:items-center gap-5"
             >
                 <div className="flex items-center gap-3 shrink-0">
-                    <div className="p-2.5 rounded-xl bg-accent-soft border border-line text-accent">
+                    <div className="p-2.5 rounded-xl bg-accent-soft border border-line text-highlight">
                         <KeyRound size={18} />
                     </div>
                     <div>
@@ -191,7 +191,7 @@ export function Projects() {
                             className="group relative bg-surface border border-zinc-800/80 rounded-2xl p-6 sm:p-8 hover:border-zinc-700/80 transition-colors"
                         >
                             {/* Simple timeline node dot aligned over the line */}
-                            <div className="absolute -left-[19px] sm:-left-[23px] top-8 w-3 h-3 rounded-full bg-surface border-2 border-line group-hover:border-line group-hover:scale-125 transition-all z-10" />
+                            <div className="absolute -left-[19px] sm:-left-[23px] top-8 w-3 h-3 rounded-full bg-surface border-2 border-highlight/70 group-hover:border-highlight group-hover:scale-125 transition-all z-10" />
 
                             {/* Content */}
                             <div className="flex flex-col gap-4 min-w-0 flex-1">
@@ -209,7 +209,7 @@ export function Projects() {
                                             key={i}
                                             className="flex items-start gap-2.5 text-md text-muted leading-relaxed"
                                         >
-                                            <span className="mt-[7px] w-1 h-1 rounded-full bg-surface shrink-0" />
+                                            <span className="mt-[0.3rem] text-highlight shrink-0 select-none" aria-hidden="true">·</span>
                                             {point}
                                         </li>
                                     ))}
@@ -251,7 +251,7 @@ export function Projects() {
                                             href={project.link}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex min-h-[44px] items-center gap-1.5 px-4 py-2 text-xs font-medium text-ink bg-accent border border-line rounded-[5px] hover:bg-accent-soft hover:underline underline-offset-[0.22em] cursor-pointer transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+                                            className="inline-flex min-h-[44px] items-center gap-1.5 px-4 py-2 text-xs font-medium text-ink bg-accent border border-accent rounded-[5px] hover:bg-highlight hover:border-highlight hover:underline underline-offset-[0.22em] cursor-pointer transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px]"
                                         >
                                             <ExternalLink size={14} />
                                             Live Demo

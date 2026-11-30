@@ -81,7 +81,7 @@ function Contact() {
                 {/* Row 1: Email */}
                 <div className="flex flex-col sm:flex-row items-center max-[760px]:items-start max-[760px]:text-left justify-between gap-4 py-6 border-b border-zinc-800/80">
                     <div className="flex items-center justify-center max-[760px]:items-start max-[760px]:text-left max-[760px]:justify-start sm:justify-start gap-3.5 shrink-0 w-full sm:w-auto">
-                        <div className="p-2.5 rounded-xl bg-accent-soft border border-line text-accent shrink-0">
+                        <div className="p-2.5 rounded-xl bg-accent-soft border border-line text-highlight shrink-0">
                             <Mail size={18} />
                         </div>
                         <div className="text-left">
@@ -109,7 +109,7 @@ function Contact() {
 
                         <a
                             href="mailto:avishekadhikary42@gmail.com"
-                            className="min-h-[44px] px-4 py-2 rounded-[5px] bg-accent hover:bg-accent-soft border border-line text-ink text-xs font-medium transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px hover:underline underline-offset-[0.22em] focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] flex items-center gap-1.5 cursor-pointer"
+                            className="min-h-[44px] px-4 py-2 rounded-[5px] bg-accent hover:bg-highlight border border-accent hover:border-highlight text-ink text-xs font-medium transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px hover:underline underline-offset-[0.22em] focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] flex items-center gap-1.5 cursor-pointer"
                         >
                             <span>Send Email</span>
                             <ArrowUpRight size={14} />
@@ -127,7 +127,7 @@ function Contact() {
                 {/* Row 2: Location */}
                 <div className="flex flex-col sm:flex-row items-center max-[760px]:items-start max-[760px]:text-left justify-between gap-4 py-6 border-b border-zinc-800/80">
                     <div className="flex items-center justify-center max-[760px]:items-start max-[760px]:text-left max-[760px]:justify-start sm:justify-start gap-3.5 shrink-0 w-full sm:w-auto">
-                        <div className="p-2.5 rounded-xl bg-accent-soft border border-line text-accent shrink-0">
+                        <div className="p-2.5 rounded-xl bg-accent-soft border border-line text-highlight shrink-0">
                             <MapPin size={18} />
                         </div>
                         <div className="text-left">
@@ -144,7 +144,7 @@ function Contact() {
                 {/* Row 3: Online Profiles */}
                 <div className="flex flex-col sm:flex-row items-center max-[760px]:items-start max-[760px]:text-left justify-between gap-4 py-6 border-b border-zinc-800/80">
                     <div className="flex items-center justify-center max-[760px]:items-start max-[760px]:text-left max-[760px]:justify-start sm:justify-start gap-3.5 shrink-0 w-full sm:w-auto">
-                        <div className="p-2.5 rounded-xl bg-accent-soft border border-line text-accent shrink-0">
+                        <div className="p-2.5 rounded-xl bg-accent-soft border border-line text-highlight shrink-0">
                             <AtSign size={18} aria-hidden="true" />
                         </div>
                         <div className="text-left">
@@ -191,7 +191,7 @@ function Contact() {
                     href="https://linkedin.com/in/avishekadhikary"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto min-h-[44px] justify-center shrink-0 px-6 py-3 bg-accent hover:bg-accent-soft text-ink rounded-[5px] font-semibold text-sm transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px hover:underline underline-offset-[0.22em] focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] flex items-center gap-2 cursor-pointer"
+                    className="w-full sm:w-auto min-h-[44px] justify-center shrink-0 px-6 py-3 bg-accent hover:bg-highlight border border-accent hover:border-highlight text-ink rounded-[5px] font-semibold text-sm transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px hover:underline underline-offset-[0.22em] focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] flex items-center gap-2 cursor-pointer"
                 >
                     <Linkedin size={16} />
                     <span>Message me on LinkedIn</span>

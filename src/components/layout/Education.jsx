@@ -60,16 +60,16 @@ function Education() {
                                     <div className="flex flex-col md:flex-row md:justify-between md:items-center mb-2">
                                         <h3 className="text-2xl font-bold text-paper text-balance">{edu.degree}</h3>
                                         <div className="flex items-center gap-2 text-muted text-sm mt-2 md:mt-0 bg-surface px-3 py-1 rounded-full">
-                                            <Calendar size={14} />
-                                            <span>{edu.year}</span>
+                                            <Calendar size={14} className="text-highlight" />
+                                            <span className="w-[4.9rem]">{edu.year}</span>
                                         </div>
                                     </div>
 
                                     <div className="flex items-center gap-2 text-accent mb-4 font-medium">
                                         <span>{edu.institution}</span>
-                                        <span className="w-1 h-1 bg-gray-500 rounded-full"></span>
+                                        <span className="w-1 h-1 bg-highlight rounded-full"></span>
                                         <div className="flex items-center gap-1 text-muted text-sm font-normal">
-                                            <MapPin size={14} />
+                                            <MapPin size={14} className="text-highlight" />
                                             <span>{edu.location}</span>
                                         </div>
                                     </div>

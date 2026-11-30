@@ -1,7 +1,14 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-const disciplines = ["web products", "backend systems", "real-time apps", "useful tools"];
+const disciplines = [
+    "web/mobile applications",
+    "business websites",
+    "backend systems",
+    "real-time systems",
+    "cloud platforms",
+    "AI-powered tools",
+];
 
 export function Hero() {
     const [activeWord, setActiveWord] = useState(0);
@@ -24,9 +31,8 @@ export function Hero() {
             <div className="relative z-[1] grid grid-cols-[minmax(0,1.25fr)_minmax(250px,0.75fr)] max-[760px]:grid-cols-1 items-center gap-[clamp(2rem,5vw,5rem)] max-[760px]:gap-8 w-[min(100%,1240px)] mx-auto">
                 <div className="min-w-0">
                     <p className="flex flex-wrap items-center gap-[0.55rem] m-0 mb-6 text-muted font-mono text-[clamp(0.72rem,1vw,0.88rem)] tracking-[0.015em]">
-                        {/* <span className="inline-grid w-8 h-8 place-items-center border border-line text-accent text-[0.68rem]" aria-hidden="true">AA</span> */}
                         <span>Full stack developer</span>
-                        <span className="text-accent" aria-hidden="true">
+                        <span className="text-highlight" aria-hidden="true">
                             /
                         </span>
                         <span>Kolkata, India</span>
@@ -34,16 +40,17 @@ export function Hero() {
 
                     <h1
                         id="hero-title"
-                        className="max-w-none max-[760px]:max-w-full whitespace-nowrap m-0 font-pixel text-paper text-balance text-[clamp(3.5rem,7.1vw,6.5rem)] max-[760px]:text-[clamp(2.8rem,9vw,4.2rem)] max-[430px]:text-[clamp(2.3rem,11.5vw,3rem)] font-semibold tracking-[-0.035em] max-[760px]:tracking-[-0.055em] leading-[1.04]"
+                        className="max-w-none max-[760px]:max-w-full whitespace-nowrap max-[760px]:whitespace-normal m-0 font-pixel text-paper text-balance text-[clamp(3.5rem,7.1vw,6.5rem)] max-[760px]:text-[clamp(2.8rem,9vw,4.2rem)] max-[430px]:text-[clamp(2.3rem,11.5vw,3rem)] font-semibold leading-[1.04] max-[760px]:leading-[1.08]"
                     >
-                        Avishek Adhikary
+                        <span className="max-[760px]:block">Avishek</span>{" "}
+                        <span className="max-[760px]:block">Adhikary</span>
                     </h1>
 
                     <p
-                        className="flex items-baseline gap-[0.55em] min-h-[1.8em] mt-[0.85rem] mb-0 text-paper text-[clamp(1.5rem,2.8vw,2.55rem)] font-medium tracking-[-0.04em]"
+                        className="flex items-baseline gap-[0.55em] min-h-[1.8em] mt-[0.85rem] mb-0 text-paper text-[clamp(1.5rem,2.8vw,2.55rem)] font-medium"
                         aria-label={`I build ${disciplines[activeWord]}`}
                     >
-                        <span className="text-muted" aria-hidden="true">
+                        <span className="text-muted text-[2.32rem]" aria-hidden="true">
                             I build
                         </span>
                         <span

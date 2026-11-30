@@ -42,7 +42,7 @@ export const Timeline = ({ children }) => {
                             height: heightTransform,
                             opacity: opacityTransform,
                         }}
-                        className="absolute inset-x-0 top-0 w-[2px] bg-surface rounded-full"
+                        className="absolute inset-x-0 top-0 w-[2px] bg-highlight/60 rounded-full"
                     />
                 </div>
 

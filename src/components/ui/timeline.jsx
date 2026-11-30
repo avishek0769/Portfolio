@@ -35,14 +35,14 @@ export const Timeline = ({ children }) => {
                     style={{
                         height: height + "px",
                     }}
-                    className="absolute left-2.5 sm:left-3.5 top-0 overflow-hidden w-[2px] bg-gradient-to-b from-transparent via-zinc-800 to-transparent"
+                    className="absolute left-2.5 sm:left-3.5 top-0 overflow-hidden w-[2px] bg-surface"
                 >
                     <motion.div
                         style={{
                             height: heightTransform,
                             opacity: opacityTransform,
                         }}
-                        className="absolute inset-x-0 top-0 w-[2px] bg-gradient-to-t from-purple-500 via-blue-500 to-transparent rounded-full"
+                        className="absolute inset-x-0 top-0 w-[2px] bg-surface rounded-full"
                     />
                 </div>
 

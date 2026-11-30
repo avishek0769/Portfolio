@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect } from "react";
 import { Github, ExternalLink } from "lucide-react";
-import SEO from '../common/SEO';
-import { motion } from 'motion/react';
+import SEO from "../common/SEO";
+import { motion } from "motion/react";
 
 const projectsData = [
     {
@@ -100,7 +100,7 @@ const projectsData = [
             "Built a self-hosted Git hosting platform with SSH-based clone/push support using bare Git repositories, inspired by GitHub.",
             "Implemented repository management, SSH public key authentication, repository browser, README rendering, commit history, commit diffs, and branch exploration.",
             "Developed backend APIs that interact directly with Git CLI to retrieve repository trees, file contents, branches, and commit metadata.",
-            "Built to gain a deeper understanding of Git internals, SSH authentication, and the architecture behind Git hosting platforms."
+            "Built to gain a deeper understanding of Git internals, SSH authentication, and the architecture behind Git hosting platforms.",
         ],
         tech: ["React.js", "Express.js", "Git bare repo"],
         github: "https://github.com/avishek0769/My_Github",
@@ -115,18 +115,18 @@ const projectsData = [
         ],
         tech: ["Node.js", "dns-packet"],
         github: "https://github.com/avishek0769/Custom_DNS_server",
-        link: null
+        link: null,
     },
     {
         title: "Custom SMTP Server",
         points: [
             "Built a custom SMTP server in Node.js to understand the SMTP protocol and inbound email delivery workflow.",
             "Implemented SMTP session handling, email parsing, reverse DNS validation, and SPF, DKIM, and DMARC authentication using Mailauth.",
-            "Explored mail server architecture, DNS-based email authentication, and server-to-server communication while investigating outbound SMTP delivery limitations."
+            "Explored mail server architecture, DNS-based email authentication, and server-to-server communication while investigating outbound SMTP delivery limitations.",
         ],
         tech: ["Node.js", "smtp-server", "mailparser", "mailauth"],
         github: "https://github.com/avishek0769/Custom_SMTP_server",
-        link: null
+        link: null,
     },
     {
         title: "Express Starter Kit",
@@ -137,7 +137,7 @@ const projectsData = [
         ],
         tech: ["Node.js"],
         github: "https://github.com/avishek0769/express-starter-kit",
-        link: "https://www.npmjs.com/package/create-express-starter-kit"
+        link: "https://www.npmjs.com/package/create-express-starter-kit",
     },
     {
         title: "TreeIndex",
@@ -149,7 +149,7 @@ const projectsData = [
         ],
         tech: ["Node.js"],
         github: "https://github.com/avishek0769/TreeIndex",
-        link: "https://www.npmjs.com/package/treeindex"
+        link: "https://www.npmjs.com/package/treeindex",
     },
     {
         title: "CNG Sathi",
@@ -160,7 +160,7 @@ const projectsData = [
         ],
         tech: ["React Native", "Express.js", "MongoDB"],
         github: "https://github.com/avishek0769/cng_sathi",
-        link: null
+        link: null,
     },
     {
         title: "Blood Donation Social Network",
@@ -172,7 +172,7 @@ const projectsData = [
         ],
         tech: ["React Native", "Express.js", "MongoDB"],
         github: "https://github.com/hackathons-labs/SevaSethu",
-        link: null
+        link: null,
     },
     {
         title: "Welli - Mental Health Wellness",
@@ -183,26 +183,26 @@ const projectsData = [
         ],
         tech: ["React Native", "Express.js", "MongoDB"],
         github: "https://github.com/hackathons-labs/Welli",
-        link: null
+        link: null,
     },
 ];
 
 const projectsSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    "name": "Projects Showcase by Avishek Adhikary",
-    "description": "Complete list of software projects and systems built by Avishek Adhikary",
-    "itemListElement": projectsData.map((project, idx) => ({
+    name: "Projects Showcase by Avishek Adhikary",
+    description: "Complete list of software projects and systems built by Avishek Adhikary",
+    itemListElement: projectsData.map((project, idx) => ({
         "@type": "ListItem",
-        "position": idx + 1,
-        "item": {
+        position: idx + 1,
+        item: {
             "@type": "SoftwareApplication",
-            "name": project.title,
-            "description": project.points[0] || project.title,
-            "applicationCategory": "DeveloperApplication",
-            "url": project.link || project.github || "https://avishekadhikary.in/projects"
-        }
-    }))
+            name: project.title,
+            description: project.points[0] || project.title,
+            applicationCategory: "DeveloperApplication",
+            url: project.link || project.github || "https://avishekadhikary.in/projects",
+        },
+    })),
 };
 
 const AllProjects = () => {
@@ -218,30 +218,34 @@ const AllProjects = () => {
                 canonical="https://avishekadhikary.in/projects"
                 schema={projectsSchema}
             />
-            <div className="min-h-screen pt-24 px-4 sm:px-6 md:px-12 lg:px-24 pb-12 bg-black text-white w-full max-w-full overflow-x-hidden">
+            <div className="min-h-screen pt-24 px-4 sm:px-6 md:px-12 lg:px-24 pb-12 bg-surface text-paper w-full max-w-full overflow-x-hidden">
                 <motion.h1
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.1 }}
                     viewport={{ once: true }}
-                    className="text-4xl sm:text-5xl md:text-6xl mb-10 font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-pink-500 leading-tight"
+                    className="text-4xl sm:text-5xl md:text-6xl mb-10 font-bold text-paper text-balance leading-tight"
                 >
                     All projects
                 </motion.h1>
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
                     {projectsData.map((project, index) => (
-                        <article key={index} className="bg-neutral-900 border border-neutral-800 rounded-xl p-6 hover:border-neutral-600 transition-colors flex flex-col justify-between">
+                        <article
+                            key={index}
+                            className="bg-surface border border-neutral-800 rounded-xl p-6 hover:border-neutral-600 transition-colors flex flex-col justify-between"
+                        >
                             <div>
-                                <h2 className="text-2xl font-bold mb-3">{project.title}</h2>
-                                <ul className="list-disc pl-5 mb-4 text-gray-400 text-sm space-y-1.5">
-                                    {project.points && project.points.map((point, i) => (
-                                        <li key={i}>{point}</li>
-                                    ))}
+                                <h2 className="text-2xl font-bold mb-3 text-paper text-balance">{project.title}</h2>
+                                <ul className="list-disc pl-5 mb-4 text-muted text-sm space-y-1.5">
+                                    {project.points && project.points.map((point, i) => <li key={i}>{point}</li>)}
                                 </ul>
 
                                 <div className="mb-4 flex flex-wrap gap-2">
                                     {project.tech.map((tech, i) => (
-                                        <span key={i} className="text-xs px-2 py-1 bg-blue-500/10 text-blue-400 rounded-full border border-blue-500/20">
+                                        <span
+                                            key={i}
+                                            className="text-xs px-2 py-1 bg-accent-soft text-accent rounded-full border border-line"
+                                        >
                                             {tech}
                                         </span>
                                     ))}
@@ -254,13 +258,13 @@ const AllProjects = () => {
                                         href={project.github}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="px-4 py-2 bg-white/5 rounded-full border border-white/10 text-xs md:text-sm text-white hover:bg-white/10 transition-all flex items-center gap-1.5"
+                                        className="min-h-[44px] px-4 py-2 bg-surface rounded-[5px] border border-white/10 text-xs md:text-sm text-paper hover:bg-surface hover:underline underline-offset-[0.22em] transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] flex items-center gap-1.5 cursor-pointer"
                                     >
                                         <Github size={14} />
                                         GitHub
                                     </a>
                                 ) : (
-                                    <span className="px-4 py-2 bg-gray-800/40 text-gray-500 rounded-full text-xs md:text-sm border border-gray-700/45 flex items-center gap-1.5 cursor-not-allowed">
+                                    <span className="px-4 py-2 bg-gray-800/40 text-muted rounded-full text-xs md:text-sm border border-gray-700/45 flex items-center gap-1.5 cursor-not-allowed">
                                         <Github size={14} />
                                         GitHub
                                     </span>
@@ -271,13 +275,13 @@ const AllProjects = () => {
                                         href={project.link}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-medium transition-all shadow-md shadow-blue-600/10 flex items-center gap-1.5 text-xs md:text-sm"
+                                        className="min-h-[44px] px-4 py-2 bg-accent hover:bg-accent-soft text-ink rounded-[5px] font-medium transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px hover:underline underline-offset-[0.22em] focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] flex items-center gap-1.5 text-xs md:text-sm cursor-pointer"
                                     >
                                         <ExternalLink size={14} />
                                         Live Demo
                                     </a>
                                 ) : (
-                                    <span className="px-4 py-2 bg-gray-800/40 text-gray-500 rounded-full text-xs md:text-sm border border-gray-700/45 flex items-center gap-1.5 cursor-not-allowed">
+                                    <span className="px-4 py-2 bg-gray-800/40 text-muted rounded-full text-xs md:text-sm border border-gray-700/45 flex items-center gap-1.5 cursor-not-allowed">
                                         <ExternalLink size={14} />
                                         Live Demo
                                     </span>

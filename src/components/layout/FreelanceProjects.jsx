@@ -20,7 +20,8 @@ const freelanceProjects = [
         isApp: false,
         link: "https://8thdaycafe.netlify.app",
         images: Array.from({ length: 9 }, (_, i) => `/freelancing-projects/cafe/cafe-${i + 1}.png`),
-        description: "A premium editorial-style website for 8th Day Café, bringing its American café culture and Kolkata presence to life through immersive visuals, thoughtful storytelling, and an elegant digital menu.",
+        description:
+            "A premium editorial-style website for 8th Day Café, bringing its American café culture and Kolkata presence to life through immersive visuals, thoughtful storytelling, and an elegant digital menu.",
         features: [
             { label: "Brand Presence", value: "Dedicated Digital Identity" },
             { label: "Menu Experience", value: "Interactive Digital Menu" },
@@ -41,7 +42,8 @@ const freelanceProjects = [
         isApp: false,
         link: "https://unevox.netlify.app",
         images: Array.from({ length: 13 }, (_, i) => `/freelancing-projects/unevox/unevox-${i + 1}.png`),
-        description: "Designed and developed a complete business website for Unevox Services OPC Pvt. Ltd., a creative media and digital marketing agency. The website showcases its services, brand collaborations, sports campaigns, cultural projects, achievements, and creative portfolio through a distinctive editorial design. Built to establish brand credibility, communicate the agency's capabilities, and turn visitors into potential clients.",
+        description:
+            "Designed and developed a complete business website for Unevox Services OPC Pvt. Ltd., a creative media and digital marketing agency. The website showcases its services, brand collaborations, sports campaigns, cultural projects, achievements, and creative portfolio through a distinctive editorial design. Built to establish brand credibility, communicate the agency's capabilities, and turn visitors into potential clients.",
         features: [
             { label: "Business Focus", value: "Client Acquisition" },
             { label: "Portfolio", value: "20+ Brands & Companies" },
@@ -52,7 +54,7 @@ const freelanceProjects = [
             "Helps attract potential clients by presenting the agency's services, expertise, campaigns, and brand collaborations.",
             "Creates more opportunities for client enquiries through clear calls to action and integrated lead generation forms.",
             "Empowers the team to independently publish blogs and manage website content through Sanity CMS.",
-            "Establishes a responsive, search-engine-friendly platform to strengthen online visibility and support long-term business growth."
+            "Establishes a responsive, search-engine-friendly platform to strengthen online visibility and support long-term business growth.",
         ],
     },
     {
@@ -62,7 +64,8 @@ const freelanceProjects = [
         isApp: true,
         link: null,
         images: Array.from({ length: 10 }, (_, i) => `/freelancing-projects/farmigo/farmigo-${i + 1}.jpeg`),
-        description: "Farmigo is a React Native mobile application built for agricultural e-commerce. Customers can browse products across categories, manage their cart, place orders, make payments, and track their purchases, while sellers can manage products, inventory, and incoming orders through the platform.",
+        description:
+            "Farmigo is a React Native mobile application built for agricultural e-commerce. Customers can browse products across categories, manage their cart, place orders, make payments, and track their purchases, while sellers can manage products, inventory, and incoming orders through the platform.",
         features: [
             {
                 label: "Platform",
@@ -82,8 +85,8 @@ const freelanceProjects = [
             "Creates a more convenient buying experience, making it easier for customers to browse products and complete purchases",
             "Streamlines seller operations by bringing product listings, inventory, and order management into one platform",
             "Digitises the ordering and payment process, reducing dependence on manual order handling",
-            "Establishes a scalable digital sales channel that can support business growth and a wider customer base"
-        ]
+            "Establishes a scalable digital sales channel that can support business growth and a wider customer base",
+        ],
     },
     {
         id: "restaurant",
@@ -113,7 +116,8 @@ const freelanceProjects = [
         isApp: false,
         link: "https://urbanthreadsfashion.netlify.app",
         images: Array.from({ length: 13 }, (_, i) => `/freelancing-projects/clothing/clothing-${i + 1}.png`),
-        description: "A self-initiated fashion e-commerce website concept built to demonstrate how a modern clothing brand can present its collections, showcase products, and provide a smooth online shopping experience.",
+        description:
+            "A self-initiated fashion e-commerce website concept built to demonstrate how a modern clothing brand can present its collections, showcase products, and provide a smooth online shopping experience.",
         features: [
             { label: "Project Type", value: "Self-Initiated Concept" },
             { label: "Industry", value: "Fashion & Retail" },
@@ -173,17 +177,25 @@ export default function FreelanceProjects() {
     };
 
     return (
-        <section id="freelance" aria-label="Business and product projects" className={`py-12 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto bg-black text-white relative z-10${fullscreenImage ? " client-lightbox-open" : ""}`}>
+        <section
+            id="freelance"
+            aria-label="Business and product projects"
+            className={`py-12 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto bg-transparent text-paper relative scroll-mt-20 ${
+                fullscreenImage ? "z-[60]" : "z-10"
+            }`}
+        >
             {/* Header Badge & Title */}
             <div className="flex flex-col items-center text-center mb-16">
-                <p className="section-eyebrow">Client and product work</p>
+                <p className="m-0 mb-[0.9rem] text-accent font-mono text-[0.76rem] tracking-[0.04em] uppercase">
+                    Client and product work
+                </p>
 
                 <motion.h2
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.1 }}
                     viewport={{ once: true }}
-                    className="text-4xl sm:text-5xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-pink-500 max-w-4xl leading-tight"
+                    className="text-4xl sm:text-5xl md:text-6xl font-bold text-paper text-balance max-w-4xl leading-tight"
                 >
                     Client Solutions & Business Impact
                 </motion.h2>
@@ -193,9 +205,10 @@ export default function FreelanceProjects() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.2 }}
                     viewport={{ once: true }}
-                    className="text-gray-400 text-base sm:text-lg max-w-3xl mt-4 leading-relaxed"
+                    className="text-muted text-base sm:text-lg max-w-3xl mt-4 leading-relaxed"
                 >
-                    Websites and applications built for real businesses, focused on creating stronger digital experiences, improving customer engagement, and supporting business goals.
+                    Websites and applications built for real businesses, focused on creating stronger digital
+                    experiences, improving customer engagement, and supporting business goals.
                 </motion.p>
             </div>
 
@@ -209,10 +222,10 @@ export default function FreelanceProjects() {
                             type="button"
                             aria-pressed={isActive}
                             onClick={() => setActiveTab(idx)}
-                            className={`px-5 py-3 rounded-xl font-medium text-sm transition-all duration-300 flex items-center gap-2.5 cursor-pointer border ${
+                            className={`min-w-[44px] min-h-[44px] px-5 py-3 rounded-[5px] font-medium text-sm transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px hover:not-disabled:border-accent focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] flex items-center gap-2.5 cursor-pointer border ${
                                 isActive
-                                    ? "bg-gradient-to-r from-blue-600 to-indigo-600 border-blue-400 text-white shadow-lg shadow-blue-600/30 scale-[1.02]"
-                                    : "bg-zinc-900/80 border-zinc-800 text-gray-400 hover:text-white hover:bg-zinc-800/80"
+                                    ? "bg-accent border-line text-ink scale-[1.02]"
+                                    : "bg-surface border-zinc-800 text-muted hover:text-paper hover:bg-surface"
                             }`}
                         >
                             {p.isApp ? (
@@ -227,7 +240,7 @@ export default function FreelanceProjects() {
             </div>
 
             {/* Project Details Showcase Container */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-zinc-900/40 border border-zinc-800/80 rounded-3xl p-6 sm:p-8 md:p-10 backdrop-blur-xl shadow-2xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-surface border border-zinc-800/80 rounded-3xl p-6 sm:p-8 md:p-10">
                 {/* Visual Media Device Frame (Slider) */}
                 <div className="lg:col-span-7 flex flex-col items-center justify-center relative min-h-[380px] sm:min-h-[460px]">
                     {/* Website Browser Frame Mockup */}
@@ -251,7 +264,7 @@ export default function FreelanceProjects() {
 
                                 <button
                                     type="button"
-                                    className="image-expand"
+                                    className="absolute z-[15] top-3 right-3 inline-flex min-w-[44px] min-h-[44px] items-center gap-[0.45rem] px-3 py-[0.6rem] border border-line bg-ink text-paper font-inherit text-[0.78rem] hover:not-disabled:border-accent cursor-pointer transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px]"
                                     aria-label={`Open screenshot ${currentImageIndex + 1} for ${project.title}`}
                                     onClick={() => setFullscreenImage(project.images[currentImageIndex])}
                                 >
@@ -264,7 +277,7 @@ export default function FreelanceProjects() {
                                     type="button"
                                     onClick={handlePrevImage}
                                     aria-label="Previous screenshot"
-                                    className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/60 hover:bg-blue-600 text-white border border-white/10 transition-all cursor-pointer opacity-80 hover:opacity-100 shadow-lg"
+                                    className="min-w-[44px] min-h-[44px] absolute left-3 top-1/2 -translate-y-1/2 p-2.5 rounded-[5px] bg-surface hover:bg-accent-soft text-paper border border-white/10 hover:not-disabled:border-accent transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] cursor-pointer opacity-80 hover:opacity-100"
                                 >
                                     <ChevronLeft size={20} />
                                 </button>
@@ -272,7 +285,7 @@ export default function FreelanceProjects() {
                                     type="button"
                                     onClick={handleNextImage}
                                     aria-label="Next screenshot"
-                                    className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/60 hover:bg-blue-600 text-white border border-white/10 transition-all cursor-pointer opacity-80 hover:opacity-100 shadow-lg"
+                                    className="min-w-[44px] min-h-[44px] absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-[5px] bg-surface hover:bg-accent-soft text-paper border border-white/10 hover:not-disabled:border-accent transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] cursor-pointer opacity-80 hover:opacity-100"
                                 >
                                     <ChevronRight size={20} />
                                 </button>
@@ -280,16 +293,14 @@ export default function FreelanceProjects() {
                         </div>
                     ) : (
                         /* Mobile App Phone Mockup (Portrait Frame) */
-                        <div className="relative w-[260px] sm:w-[290px] bg-zinc-900 border-[6px] border-zinc-800 rounded-[40px] shadow-2xl overflow-hidden group">
+                        <div className="relative w-[260px] sm:w-[290px] bg-surface border-[6px] border-zinc-800 rounded-[40px] overflow-hidden group">
                             {/* Phone Notch */}
-                            <div className="absolute top-0 left-1/2 -translate-x-1/2 h-5 w-28 bg-zinc-950 rounded-b-xl z-20 flex items-center justify-center">
-                                <span className="w-10 h-1 bg-zinc-800 rounded-full"></span>
+                            <div className="absolute top-0 left-1/2 -translate-x-1/2 h-5 w-28 bg-surface rounded-b-xl z-20 flex items-center justify-center">
+                                <span className="w-10 h-1 bg-surface rounded-full"></span>
                             </div>
 
                             {/* Phone Screen aspect-[9/19] */}
-                            <div
-                                className="relative aspect-[9/19] w-full bg-black overflow-hidden pt-4"
-                            >
+                            <div className="relative aspect-[9/19] w-full bg-surface overflow-hidden pt-4">
                                 <AnimatePresence mode="wait">
                                     <motion.img
                                         key={currentImageIndex}
@@ -307,7 +318,7 @@ export default function FreelanceProjects() {
 
                                 <button
                                     type="button"
-                                    className="image-expand image-expand-phone"
+                                    className="absolute z-[15] top-8 right-[0.4rem] inline-flex min-w-[44px] min-h-[44px] items-center gap-[0.3rem] px-[0.45rem] py-[0.6rem] border border-line bg-ink text-paper font-inherit text-[0.7rem] hover:not-disabled:border-accent cursor-pointer transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px]"
                                     aria-label={`Open screenshot ${currentImageIndex + 1} for ${project.title}`}
                                     onClick={() => setFullscreenImage(project.images[currentImageIndex])}
                                 >
@@ -320,7 +331,7 @@ export default function FreelanceProjects() {
                                     type="button"
                                     onClick={handlePrevImage}
                                     aria-label="Previous screenshot"
-                                    className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/70 hover:bg-purple-600 text-white border border-white/10 transition-all cursor-pointer z-30 shadow-lg"
+                                    className="min-w-[44px] min-h-[44px] absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-[5px] bg-surface hover:bg-accent-soft text-paper border border-white/10 hover:not-disabled:border-accent transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] cursor-pointer z-30"
                                 >
                                     <ChevronLeft size={18} />
                                 </button>
@@ -328,13 +339,13 @@ export default function FreelanceProjects() {
                                     type="button"
                                     onClick={handleNextImage}
                                     aria-label="Next screenshot"
-                                    className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/70 hover:bg-purple-600 text-white border border-white/10 transition-all cursor-pointer z-30 shadow-lg"
+                                    className="min-w-[44px] min-h-[44px] absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-[5px] bg-surface hover:bg-accent-soft text-paper border border-white/10 hover:not-disabled:border-accent transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] cursor-pointer z-30"
                                 >
                                     <ChevronRight size={18} />
                                 </button>
 
                                 {/* Slide Counter Badge */}
-                                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-black/70 backdrop-blur-md text-white text-[10px] px-2.5 py-0.5 rounded-full z-30 border border-white/10">
+                                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-surface text-paper text-[10px] px-2.5 py-0.5 rounded-full z-30 border border-white/10">
                                     {currentImageIndex + 1} / {project.images.length}
                                 </div>
                             </div>
@@ -342,7 +353,7 @@ export default function FreelanceProjects() {
                     )}
 
                     {/* Thumbnail Selector Strip below main preview */}
-                    <div className="flex gap-2 mt-5 max-w-full overflow-x-auto pb-2 custom-scrollbar px-2">
+                    <div className="flex gap-2 mt-5 max-w-full overflow-x-auto pb-2 px-2 [scrollbar-color:#6f6758_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-[#6f6758] [&::-webkit-scrollbar-thumb]:rounded">
                         {project.images.map((img, idx) => (
                             <button
                                 key={idx}
@@ -350,15 +361,22 @@ export default function FreelanceProjects() {
                                 onClick={() => setCurrentImageIndex(idx)}
                                 aria-pressed={currentImageIndex === idx}
                                 aria-label={`Show screenshot ${idx + 1} of ${project.title}`}
-                                className={`screenshot-thumb relative rounded-lg overflow-hidden border transition-all cursor-pointer shrink-0 ${
+                                className={`min-w-[44px] min-h-[44px] relative rounded-[5px] overflow-hidden border hover:not-disabled:border-accent transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] cursor-pointer shrink-0 ${
                                     project.isApp ? "w-10 h-16" : "w-16 h-10"
                                 } ${
                                     currentImageIndex === idx
-                                        ? "border-blue-500 scale-105 shadow-md shadow-blue-500/30"
+                                        ? "border-line scale-105"
                                         : "border-zinc-800 opacity-50 hover:opacity-100"
                                 }`}
                             >
-                                <img src={img} alt="" width="128" height="72" loading="lazy" className="w-full h-full object-cover" />
+                                <img
+                                    src={img}
+                                    alt=""
+                                    width="128"
+                                    height="72"
+                                    loading="lazy"
+                                    className="w-full h-full object-cover"
+                                />
                             </button>
                         ))}
                     </div>
@@ -369,34 +387,34 @@ export default function FreelanceProjects() {
                     <div>
                         {/* Category & Title */}
                         <div className="flex items-center gap-2 mb-3">
-                            <span className="px-3 py-1 rounded-md text-xs font-semibold uppercase tracking-wider bg-blue-500/10 border border-blue-500/20 text-blue-300">
+                            <span className="px-3 py-1 rounded-md text-xs font-semibold uppercase tracking-[0.04em] bg-accent-soft border border-line text-accent">
                                 {project.category}
                             </span>
                         </div>
 
-                        <h3 className="text-2xl sm:text-3xl font-bold text-white mb-3 leading-snug">
+                        <h3 className="text-2xl sm:text-3xl font-bold text-paper text-balance mb-3 leading-snug">
                             {project.title.split("-")[0].trim()}
                         </h3>
 
-                        {/* <p className="text-blue-300 text-sm font-medium mb-4 italic">"{project.tagline}"</p> */}
+                        {/* <p className="text-accent text-sm font-medium mb-4 italic">"{project.tagline}"</p> */}
 
-                        <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-6">{project.description}</p>
+                        <p className="text-muted text-sm sm:text-base leading-relaxed mb-6">{project.description}</p>
 
                         {/* Business Impact Metrics Grid */}
                         <div className="mb-6">
-                            <h4 className="text-xs uppercase font-semibold text-gray-400 tracking-wider mb-3 flex items-center gap-1.5">
+                            <h4 className="text-xs uppercase font-semibold text-muted tracking-[0.04em] mb-3 flex items-center gap-1.5 text-balance">
                                 Project features
                             </h4>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                                 {project.features.map((item, idx) => (
                                     <div
                                         key={idx}
-                                        className="bg-zinc-950/80 border border-zinc-800/80 rounded-xl p-3 text-center flex flex-col justify-center"
+                                        className="bg-surface border border-zinc-800/80 rounded-xl p-3 text-center flex flex-col justify-center"
                                     >
-                                        <span className="text-sm sm:text-base font-extrabold text-blue-400">
+                                        <span className="text-sm sm:text-base font-extrabold text-accent">
                                             {item.value}
                                         </span>
-                                        <span className="text-[10px] sm:text-xs text-gray-400 mt-0.5 leading-tight">
+                                        <span className="text-[10px] sm:text-xs text-muted mt-0.5 leading-tight">
                                             {item.label}
                                         </span>
                                     </div>
@@ -407,8 +425,8 @@ export default function FreelanceProjects() {
                         {/* Why it Persuades / Benefits List */}
                         <div className="space-y-2.5 mb-8">
                             {project.benefits.map((b, idx) => (
-                                <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-300">
-                                    <CheckCircle2 size={16} className="text-blue-400 shrink-0 mt-0.5" />
+                                <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-muted">
+                                    <CheckCircle2 size={16} className="text-accent shrink-0 mt-0.5" />
                                     <span>{b}</span>
                                 </div>
                             ))}
@@ -422,13 +440,13 @@ export default function FreelanceProjects() {
                                 href={project.link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-xl font-medium text-sm transition-all shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 cursor-pointer"
+                                className="w-full sm:w-auto min-h-[44px] px-6 py-3 bg-accent hover:bg-accent-soft text-ink rounded-[5px] font-medium text-sm transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px hover:underline underline-offset-[0.22em] focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] flex items-center justify-center gap-2 cursor-pointer"
                             >
                                 <ExternalLink size={16} />
                                 <span>Visit Live Business Site</span>
                             </a>
                         ) : (
-                            <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-medium">
+                            <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent-soft border border-line text-accent text-xs font-medium">
                                 <Smartphone size={16} />
                                 <span>Native iOS & Android Mobile Application</span>
                             </div>
@@ -436,7 +454,7 @@ export default function FreelanceProjects() {
 
                         <a
                             href="#contact"
-                            className="text-xs text-gray-400 hover:text-white flex items-center gap-1 transition-colors"
+                            className="min-h-[44px] text-xs text-muted hover:text-paper hover:underline underline-offset-[0.22em] flex items-center gap-1 transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] cursor-pointer"
                         >
                             <span>Want a similar system?</span>
                             <ArrowRight size={12} />
@@ -451,27 +469,30 @@ export default function FreelanceProjects() {
                     type="button"
                     onClick={() => setActiveTab((prev) => Math.max(prev - 1, 0))}
                     disabled={activeTab === 0}
-                    className={`flex items-center gap-2.5 px-5 py-2.5 rounded-xl font-medium text-sm border transition-all duration-300 cursor-pointer ${
+                    className={`min-w-[44px] min-h-[44px] flex items-center gap-2.5 px-5 py-2.5 rounded-[5px] font-medium text-sm border hover:not-disabled:border-accent transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] ${
                         activeTab === 0
-                            ? "opacity-30 cursor-not-allowed bg-zinc-900/50 border-zinc-800 text-gray-500"
-                            : "bg-zinc-900/80 border-zinc-700 text-gray-300 hover:bg-zinc-800 hover:text-white hover:border-zinc-600 hover:shadow-lg"
+                            ? "opacity-55 cursor-not-allowed bg-surface border-zinc-800 text-muted"
+                            : "bg-surface border-zinc-700 text-muted hover:bg-surface hover:text-paper hover:border-zinc-600 cursor-pointer"
                     }`}
                 >
                     <ChevronLeft size={16} />
                     <span>Previous</span>
                 </button>
 
-                <div className="project-tab-dots" role="group" aria-label="Choose client project">
+                <div className="flex items-center gap-[0.15rem]" role="group" aria-label="Choose client project">
                     {freelanceProjects.map((_, idx) => (
                         <button
                             key={idx}
                             type="button"
                             onClick={() => setActiveTab(idx)}
                             aria-pressed={activeTab === idx}
-                            className="project-tab-dot"
+                            className="min-w-[44px] min-h-[44px] grid place-items-center p-0 border-0 bg-transparent hover:not-disabled:border-accent cursor-pointer transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px]"
                             aria-label={`Go to project ${idx + 1}`}
                         >
-                            <span aria-hidden="true" className={activeTab === idx ? "is-active" : ""} />
+                            <span
+                                aria-hidden="true"
+                                className={`h-2 rounded-full ${activeTab === idx ? "w-5 bg-accent" : "w-2 bg-[#7a7263]"}`}
+                            />
                         </button>
                     ))}
                 </div>
@@ -480,10 +501,10 @@ export default function FreelanceProjects() {
                     type="button"
                     onClick={() => setActiveTab((prev) => Math.min(prev + 1, freelanceProjects.length - 1))}
                     disabled={activeTab === freelanceProjects.length - 1}
-                    className={`flex items-center gap-2.5 px-5 py-2.5 rounded-xl font-medium text-sm border transition-all duration-300 cursor-pointer ${
+                    className={`min-w-[44px] min-h-[44px] flex items-center gap-2.5 px-5 py-2.5 rounded-[5px] font-medium text-sm border hover:not-disabled:border-accent transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] ${
                         activeTab === freelanceProjects.length - 1
-                            ? "opacity-30 cursor-not-allowed bg-zinc-900/50 border-zinc-800 text-gray-500"
-                            : "bg-gradient-to-r from-blue-600/20 to-indigo-600/20 border-blue-500/30 text-blue-300 hover:from-blue-600/30 hover:to-indigo-600/30 hover:text-white hover:border-blue-400/50 hover:shadow-lg hover:shadow-blue-600/10"
+                            ? "opacity-55 cursor-not-allowed bg-surface border-zinc-800 text-muted"
+                            : "bg-accent border-line text-ink hover:bg-accent-soft hover:text-paper cursor-pointer"
                     }`}
                 >
                     <span>Next</span>
@@ -497,19 +518,20 @@ export default function FreelanceProjects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true }}
-                className="mt-16 bg-gradient-to-r from-blue-950/40 via-zinc-900 to-purple-950/40 border border-blue-500/20 rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden"
+                className="mt-16 bg-surface border border-line rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden"
             >
                 <div className="max-w-2xl">
-                    <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2">
+                    <h3 className="text-2xl sm:text-3xl font-bold text-paper text-balance mb-2">
                         Have an idea for your business?
                     </h3>
-                    <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
-                        Whether you need a business website, a custom web application, or a mobile app, I can help turn your requirements into a practical digital product.
+                    <p className="text-muted text-sm sm:text-base leading-relaxed">
+                        Whether you need a business website, a custom web application, or a mobile app, I can help turn
+                        your requirements into a practical digital product.
                     </p>
                 </div>
                 <a
                     href="#contact"
-                    className="shrink-0 px-8 py-4 bg-white text-black hover:bg-gray-100 rounded-2xl font-bold text-sm sm:text-base transition-all shadow-xl hover:shadow-2xl flex items-center gap-2 cursor-pointer"
+                    className="min-h-[44px] shrink-0 px-8 py-4 bg-white text-black hover:bg-gray-100 rounded-[5px] font-bold text-sm sm:text-base transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px hover:underline underline-offset-[0.22em] focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] flex items-center gap-2 cursor-pointer"
                 >
                     <span>Let's discuss a project</span>
                     <ArrowRight size={18} />
@@ -523,7 +545,7 @@ export default function FreelanceProjects() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md p-4 sm:p-10 flex items-center justify-center cursor-zoom-out"
+                        className="fixed inset-0 z-50 bg-surface p-4 sm:p-10 flex items-center justify-center cursor-zoom-out"
                         role="dialog"
                         aria-modal="true"
                         aria-label={`Screenshot preview for ${project.title}`}
@@ -533,7 +555,7 @@ export default function FreelanceProjects() {
                             type="button"
                             aria-label="Close screenshot preview"
                             onClick={() => setFullscreenImage(null)}
-                            className="absolute top-6 right-6 p-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white cursor-pointer transition-colors z-50"
+                            className="min-w-[44px] min-h-[44px] absolute top-6 right-6 p-3 rounded-[5px] bg-surface hover:bg-zinc-700 hover:not-disabled:border-accent text-paper cursor-pointer transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] z-50"
                         >
                             <X size={24} aria-hidden="true" />
                         </button>
@@ -545,8 +567,9 @@ export default function FreelanceProjects() {
                             alt={`Full-size screenshot ${currentImageIndex + 1} of ${project.title}`}
                             width={project.isApp ? 390 : 1280}
                             height={project.isApp ? 844 : 720}
-                            style={{ aspectRatio: project.isApp ? "9 / 19" : "16 / 9" }}
-                            className="max-w-full max-h-full object-contain rounded-xl shadow-2xl border border-white/10"
+                            className={`max-w-full max-h-full object-contain rounded-xl border border-white/10 ${
+                                project.isApp ? "aspect-[9/19]" : "aspect-video"
+                            }`}
                         />
                     </motion.div>
                 )}

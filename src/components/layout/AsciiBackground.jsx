@@ -75,24 +75,28 @@ export default function AsciiBackground() {
         // The renderer sits behind the page, so forward real pointer input to its host.
         // Synthetic events do not bubble, keeping page controls' native events untouched.
         const forwardPointer = (event) => {
-            host.dispatchEvent(new PointerEvent(event.type, {
-                pointerId: event.pointerId,
-                pointerType: event.pointerType,
-                isPrimary: event.isPrimary,
-                clientX: event.clientX,
-                clientY: event.clientY,
-                button: event.button,
-                buttons: event.buttons,
-            }));
+            host.dispatchEvent(
+                new PointerEvent(event.type, {
+                    pointerId: event.pointerId,
+                    pointerType: event.pointerType,
+                    isPrimary: event.isPrimary,
+                    clientX: event.clientX,
+                    clientY: event.clientY,
+                    button: event.button,
+                    buttons: event.buttons,
+                }),
+            );
         };
         const forwardPointerLeave = (event) => {
             if (event.relatedTarget === null) {
-                host.dispatchEvent(new PointerEvent("pointerleave", {
-                    pointerId: event.pointerId,
-                    pointerType: event.pointerType,
-                    clientX: event.clientX,
-                    clientY: event.clientY,
-                }));
+                host.dispatchEvent(
+                    new PointerEvent("pointerleave", {
+                        pointerId: event.pointerId,
+                        pointerType: event.pointerType,
+                        clientX: event.clientX,
+                        clientY: event.clientY,
+                    }),
+                );
             }
         };
 
@@ -108,5 +112,5 @@ export default function AsciiBackground() {
         };
     }, []);
 
-    return <div ref={hostRef} className="ascii-site-background" aria-hidden="true" />;
+    return <div ref={hostRef} className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true" />;
 }

@@ -1,15 +1,5 @@
 import React, { useState } from "react";
-import {
-    Mail,
-    MapPin,
-    Twitter,
-    Github,
-    Linkedin,
-    AtSign,
-    ArrowUpRight,
-    Copy,
-    Check,
-} from "lucide-react";
+import { Mail, MapPin, Twitter, Github, Linkedin, AtSign, ArrowUpRight, Copy, Check } from "lucide-react";
 import { motion } from "motion/react";
 
 function Contact() {
@@ -51,7 +41,11 @@ function Contact() {
     ];
 
     return (
-        <section id="contact" aria-label="Contact Information" className="py-24 px-4 sm:px-6 md:px-10 max-w-5xl mx-auto text-white relative z-10">
+        <section
+            id="contact"
+            aria-label="Contact Information"
+            className="py-24 px-4 sm:px-6 md:px-10 max-w-5xl mx-auto text-paper relative z-10 bg-transparent scroll-mt-20"
+        >
             {/* Header Badge & Title */}
             <div className="flex flex-col items-center text-center mb-16">
                 <motion.h2
@@ -59,7 +53,7 @@ function Contact() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.1 }}
                     viewport={{ once: true }}
-                    className="text-4xl sm:text-5xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-pink-500 leading-tight"
+                    className="text-4xl sm:text-5xl md:text-6xl font-bold text-paper text-balance leading-tight"
                 >
                     Get in touch
                 </motion.h2>
@@ -69,9 +63,10 @@ function Contact() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.2 }}
                     viewport={{ once: true }}
-                    className="text-gray-400 text-base sm:text-lg max-w-2xl mt-4 leading-relaxed"
+                    className="text-muted text-base sm:text-lg max-w-2xl mt-4 leading-relaxed"
                 >
-                    I'm open to full-time engineering roles, freelance opportunities, and collaborative projects. Reach out anytime.
+                    I'm open to full-time engineering roles, freelance opportunities, and collaborative projects. Reach
+                    out anytime.
                 </motion.p>
             </div>
 
@@ -84,26 +79,28 @@ function Contact() {
                 className="flex flex-col gap-2"
             >
                 {/* Row 1: Email */}
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-6 border-b border-zinc-800/80">
-                    <div className="flex items-center justify-center sm:justify-start gap-3.5 shrink-0 w-full sm:w-auto">
-                        <div className="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 shrink-0">
+                <div className="flex flex-col sm:flex-row items-center max-[760px]:items-start max-[760px]:text-left justify-between gap-4 py-6 border-b border-zinc-800/80">
+                    <div className="flex items-center justify-center max-[760px]:items-start max-[760px]:text-left max-[760px]:justify-start sm:justify-start gap-3.5 shrink-0 w-full sm:w-auto">
+                        <div className="p-2.5 rounded-xl bg-accent-soft border border-line text-accent shrink-0">
                             <Mail size={18} />
                         </div>
                         <div className="text-left">
-                            <p className="text-xs uppercase tracking-wider font-semibold text-gray-500">Email Address</p>
-                            <p className="text-base sm:text-lg font-medium text-white">avishekadhikary42@gmail.com</p>
+                            <p className="text-xs uppercase tracking-[0.04em] font-semibold text-muted">
+                                Email Address
+                            </p>
+                            <p className="text-base sm:text-lg font-medium text-paper">avishekadhikary42@gmail.com</p>
                         </div>
                     </div>
 
-                    <div className="flex items-center justify-center sm:justify-end gap-2.5 w-full sm:w-auto">
+                    <div className="flex items-center justify-center max-[760px]:items-start max-[760px]:text-left max-[760px]:justify-start sm:justify-end gap-2.5 w-full sm:w-auto">
                         <button
                             type="button"
                             onClick={handleCopyEmail}
                             aria-label={copyError ? "Select the email address to copy it" : "Copy email address"}
-                            className={`px-4 py-2 rounded-xl border text-xs font-medium transition-all flex items-center gap-2 cursor-pointer ${
+                            className={`min-w-[44px] min-h-[44px] px-4 py-2 rounded-[5px] border text-xs font-medium transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px hover:not-disabled:border-accent focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] flex items-center gap-2 cursor-pointer ${
                                 copied
-                                    ? "bg-green-500/10 border-green-500/30 text-green-400"
-                                    : "bg-zinc-900 border-zinc-800 text-gray-300 hover:bg-zinc-800 hover:text-white"
+                                    ? "bg-accent-soft border-line text-accent"
+                                    : "bg-surface border-zinc-800 text-muted hover:bg-surface hover:text-paper"
                             }`}
                         >
                             {copied ? <Check size={14} /> : <Copy size={14} />}
@@ -112,58 +109,64 @@ function Contact() {
 
                         <a
                             href="mailto:avishekadhikary42@gmail.com"
-                            className="px-4 py-2 rounded-xl bg-blue-600/80 hover:bg-blue-600 border border-blue-500/40 text-white text-xs font-medium transition-all flex items-center gap-1.5"
+                            className="min-h-[44px] px-4 py-2 rounded-[5px] bg-accent hover:bg-accent-soft border border-line text-ink text-xs font-medium transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px hover:underline underline-offset-[0.22em] focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] flex items-center gap-1.5 cursor-pointer"
                         >
                             <span>Send Email</span>
                             <ArrowUpRight size={14} />
                         </a>
                     </div>
                     <span className="sr-only" role="status" aria-live="polite">
-                        {copied ? "Email address copied." : copyError ? "Could not copy the email address. Select the address to copy it." : ""}
+                        {copied
+                            ? "Email address copied."
+                            : copyError
+                              ? "Could not copy the email address. Select the address to copy it."
+                              : ""}
                     </span>
                 </div>
 
                 {/* Row 2: Location */}
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-6 border-b border-zinc-800/80">
-                    <div className="flex items-center justify-center sm:justify-start gap-3.5 shrink-0 w-full sm:w-auto">
-                        <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 shrink-0">
+                <div className="flex flex-col sm:flex-row items-center max-[760px]:items-start max-[760px]:text-left justify-between gap-4 py-6 border-b border-zinc-800/80">
+                    <div className="flex items-center justify-center max-[760px]:items-start max-[760px]:text-left max-[760px]:justify-start sm:justify-start gap-3.5 shrink-0 w-full sm:w-auto">
+                        <div className="p-2.5 rounded-xl bg-accent-soft border border-line text-accent shrink-0">
                             <MapPin size={18} />
                         </div>
                         <div className="text-left">
-                            <p className="text-xs uppercase tracking-wider font-semibold text-gray-500">Location</p>
-                            <p className="text-base sm:text-lg font-medium text-white">Kolkata, West Bengal, India</p>
+                            <p className="text-xs uppercase tracking-[0.04em] font-semibold text-muted">Location</p>
+                            <p className="text-base sm:text-lg font-medium text-paper">Kolkata, West Bengal, India</p>
                         </div>
                     </div>
 
-                    <span className="text-xs text-gray-400 bg-zinc-900 border border-zinc-800 px-3.5 py-1.5 rounded-full w-fit mx-auto sm:mx-0">
+                    <span className="text-xs text-muted bg-surface border border-zinc-800 px-3.5 py-1.5 rounded-full w-fit mx-auto sm:mx-0 max-[760px]:mx-0">
                         Open to Remote &amp; On-site Opportunities
                     </span>
                 </div>
 
                 {/* Row 3: Online Profiles */}
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-6 border-b border-zinc-800/80">
-                    <div className="flex items-center justify-center sm:justify-start gap-3.5 shrink-0 w-full sm:w-auto">
-                        <div className="p-2.5 rounded-xl bg-pink-500/10 border border-pink-500/20 text-pink-400 shrink-0">
+                <div className="flex flex-col sm:flex-row items-center max-[760px]:items-start max-[760px]:text-left justify-between gap-4 py-6 border-b border-zinc-800/80">
+                    <div className="flex items-center justify-center max-[760px]:items-start max-[760px]:text-left max-[760px]:justify-start sm:justify-start gap-3.5 shrink-0 w-full sm:w-auto">
+                        <div className="p-2.5 rounded-xl bg-accent-soft border border-line text-accent shrink-0">
                             <AtSign size={18} aria-hidden="true" />
                         </div>
                         <div className="text-left">
-                            <p className="text-xs uppercase tracking-wider font-semibold text-gray-500">Socials &amp; Profiles</p>
-                            <p className="text-base font-medium text-white">Find me around the web</p>
+                            <p className="text-xs uppercase tracking-[0.04em] font-semibold text-muted">
+                                Socials &amp; Profiles
+                            </p>
+                            <p className="text-base font-medium text-paper">Find me around the web</p>
                         </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 w-full sm:w-auto">
+                    <div className="flex flex-wrap items-center justify-center max-[760px]:items-start max-[760px]:text-left max-[760px]:justify-start sm:justify-end gap-2 w-full sm:w-auto">
                         {socials.map((s) => (
                             <a
                                 key={s.name}
                                 href={s.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-gray-300 hover:text-white text-xs font-medium transition-all hover:scale-[1.02]"
+                                className="flex min-h-[44px] items-center gap-2 px-3.5 py-2 rounded-[5px] bg-surface border border-zinc-800 hover:border-zinc-700 text-muted hover:text-paper text-xs font-medium transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px hover:scale-[1.02] hover:underline underline-offset-[0.22em] focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] cursor-pointer"
                             >
                                 {s.icon}
                                 <span>{s.name}</span>
-                                <ArrowUpRight size={12} className="text-gray-500" />
+                                <ArrowUpRight size={12} className="text-muted" />
                             </a>
                         ))}
                     </div>
@@ -176,21 +179,19 @@ function Contact() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.35 }}
                 viewport={{ once: true }}
-                className="mt-12 bg-gradient-to-r from-blue-950/30 via-zinc-900/60 to-purple-950/30 border border-zinc-800 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left"
+                className="mt-12 bg-surface border border-zinc-800 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center max-[760px]:items-start justify-between gap-6 text-center max-[760px]:text-left sm:text-left"
             >
                 <div>
-                    <h3 className="text-lg sm:text-xl font-bold text-white mb-1">
+                    <h3 className="text-lg sm:text-xl font-bold text-paper text-balance mb-1">
                         Discuss a role, client project, or collaboration.
                     </h3>
-                    <p className="text-sm text-gray-400">
-                        Connect with me directly on LinkedIn or drop an email anytime.
-                    </p>
+                    <p className="text-sm text-muted">Connect with me directly on LinkedIn or drop an email anytime.</p>
                 </div>
                 <a
                     href="https://linkedin.com/in/avishekadhikary"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto justify-center shrink-0 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-xl font-semibold text-sm transition-all shadow-lg shadow-blue-600/25 flex items-center gap-2"
+                    className="w-full sm:w-auto min-h-[44px] justify-center shrink-0 px-6 py-3 bg-accent hover:bg-accent-soft text-ink rounded-[5px] font-semibold text-sm transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px hover:underline underline-offset-[0.22em] focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] flex items-center gap-2 cursor-pointer"
                 >
                     <Linkedin size={16} />
                     <span>Message me on LinkedIn</span>

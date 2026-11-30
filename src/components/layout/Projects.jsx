@@ -99,19 +99,19 @@ function CopyButton({ value, label }) {
         }
     };
     return (
-        <div className="flex items-center justify-between gap-3 bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 rounded-xl px-4 py-2.5 transition-colors">
+        <div className="flex items-center justify-between gap-3 bg-surface border border-zinc-800 hover:border-zinc-700 rounded-xl px-4 py-2.5 transition-colors">
             <div className="flex flex-col">
-                <span className="text-[11px] uppercase tracking-wider font-semibold text-gray-500">{label}</span>
-                <span className="font-mono text-sm text-zinc-200 mt-0.5 select-all">{value}</span>
+                <span className="text-[11px] uppercase tracking-[0.04em] font-semibold text-muted">{label}</span>
+                <span className="font-mono text-sm text-muted mt-0.5 select-all">{value}</span>
             </div>
             <button
                 onClick={handle}
                 type="button"
                 aria-label={copied ? `${label} copied` : `Copy ${label}`}
-                className={`p-2 rounded-lg border transition-all flex items-center justify-center cursor-pointer ${
+                className={`min-w-[44px] min-h-[44px] p-2 rounded-[5px] border transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px hover:not-disabled:border-accent focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] flex items-center justify-center cursor-pointer ${
                     copied
-                        ? "bg-green-500/10 border-green-500/30 text-green-400"
-                        : "bg-zinc-800/40 border-zinc-700/50 hover:bg-zinc-700 text-zinc-400 hover:text-white"
+                        ? "bg-accent-soft border-line text-accent"
+                        : "bg-surface border-zinc-700/50 hover:bg-zinc-700 text-muted hover:text-paper"
                 }`}
             >
                 {copied ? <Check size={13} /> : <Copy size={13} />}
@@ -127,15 +127,18 @@ function CopyButton({ value, label }) {
 // ── Main export ──────────────────────────────────────────────────────────────
 export function Projects() {
     return (
-        <section id="projects" aria-label="Featured Projects" className="w-full py-20 px-4 sm:px-6 md:px-10 max-w-5xl mx-auto">
-
+        <section
+            id="projects"
+            aria-label="Featured Projects"
+            className="w-full py-20 px-4 sm:px-6 md:px-10 max-w-5xl mx-auto bg-transparent scroll-mt-20"
+        >
             <div className="flex flex-col items-center text-center mb-12">
                 <motion.h2
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.1 }}
                     viewport={{ once: true }}
-                    className="text-4xl sm:text-5xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-pink-500 max-w-4xl leading-tight"
+                    className="text-4xl sm:text-5xl md:text-6xl font-bold text-paper text-balance max-w-4xl leading-tight"
                 >
                     Projects That Define Me
                 </motion.h2>
@@ -145,9 +148,10 @@ export function Projects() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.2 }}
                     viewport={{ once: true }}
-                    className="text-gray-400 text-base sm:text-lg max-w-3xl mt-4 leading-relaxed"
+                    className="text-muted text-base sm:text-lg max-w-3xl mt-4 leading-relaxed"
                 >
-                    Beyond client work, these are the products and systems I've built to explore engineering challenges, experiment with new technologies, and push my understanding of software development.
+                    Beyond client work, these are the products and systems I've built to explore engineering challenges,
+                    experiment with new technologies, and push my understanding of software development.
                 </motion.p>
             </div>
 
@@ -157,15 +161,15 @@ export function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.25 }}
                 viewport={{ once: true }}
-                className="mb-10 rounded-2xl border border-zinc-800/80 bg-zinc-900/50 p-5 flex flex-col sm:flex-row sm:items-center gap-5"
+                className="mb-10 rounded-2xl border border-zinc-800/80 bg-surface p-5 flex flex-col sm:flex-row sm:items-center gap-5"
             >
                 <div className="flex items-center gap-3 shrink-0">
-                    <div className="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
+                    <div className="p-2.5 rounded-xl bg-accent-soft border border-line text-accent">
                         <KeyRound size={18} />
                     </div>
                     <div>
-                        <p className="text-white font-semibold text-md">Demo Credentials</p>
-                        <p className="text-gray-500 text-sm mt-0.5">Same login applies across all live demos.</p>
+                        <p className="text-paper font-semibold text-md">Demo Credentials</p>
+                        <p className="text-muted text-sm mt-0.5">Same login applies across all live demos.</p>
                     </div>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
@@ -173,7 +177,6 @@ export function Projects() {
                     <CopyButton label="Password" value="avishek09" />
                 </div>
             </motion.div>
-
 
             {/* ── Project Cards with Scroll-Animated Timeline Component ── */}
             <Timeline>
@@ -185,16 +188,16 @@ export function Projects() {
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.45, delay: index * 0.06 }}
                             viewport={{ once: true, margin: "-60px" }}
-                            className="group relative bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 sm:p-8 hover:border-zinc-700/80 transition-colors"
+                            className="group relative bg-surface border border-zinc-800/80 rounded-2xl p-6 sm:p-8 hover:border-zinc-700/80 transition-colors"
                         >
                             {/* Simple timeline node dot aligned over the line */}
-                            <div className="absolute -left-[19px] sm:-left-[23px] top-8 w-3 h-3 rounded-full bg-zinc-950 border-2 border-blue-500 group-hover:border-purple-400 group-hover:scale-125 transition-all shadow-sm z-10" />
+                            <div className="absolute -left-[19px] sm:-left-[23px] top-8 w-3 h-3 rounded-full bg-surface border-2 border-line group-hover:border-line group-hover:scale-125 transition-all z-10" />
 
                             {/* Content */}
                             <div className="flex flex-col gap-4 min-w-0 flex-1">
                                 {/* Title row */}
                                 <div className="flex items-start justify-between gap-3 flex-wrap">
-                                    <h3 className="text-base sm:text-xl font-semibold text-white leading-snug">
+                                    <h3 className="text-base sm:text-xl font-semibold text-paper text-balance leading-snug">
                                         {project.title}
                                     </h3>
                                 </div>
@@ -202,8 +205,11 @@ export function Projects() {
                                 {/* Bullet points */}
                                 <ul className="flex flex-col gap-2">
                                     {project.points.map((point, i) => (
-                                        <li key={i} className="flex items-start gap-2.5 text-md text-gray-400 leading-relaxed">
-                                            <span className="mt-[7px] w-1 h-1 rounded-full bg-zinc-600 shrink-0" />
+                                        <li
+                                            key={i}
+                                            className="flex items-start gap-2.5 text-md text-muted leading-relaxed"
+                                        >
+                                            <span className="mt-[7px] w-1 h-1 rounded-full bg-surface shrink-0" />
                                             {point}
                                         </li>
                                     ))}
@@ -214,7 +220,7 @@ export function Projects() {
                                     {project.tech.map((t) => (
                                         <span
                                             key={t}
-                                            className="px-2.5 py-1 text-sm rounded-lg bg-blue-500/8 border border-blue-500/15 text-blue-300/80 font-medium"
+                                            className="px-2.5 py-1 text-sm rounded-lg bg-accent-soft border border-line text-accent font-medium"
                                         >
                                             {t}
                                         </span>
@@ -228,13 +234,13 @@ export function Projects() {
                                             href={project.github}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-gray-300 bg-zinc-800/60 border border-zinc-700/60 rounded-lg hover:bg-zinc-700/60 hover:text-white transition-colors"
+                                            className="inline-flex min-h-[44px] items-center gap-1.5 px-4 py-2 text-xs font-medium text-muted bg-surface border border-zinc-700/60 rounded-[5px] hover:bg-zinc-700/60 hover:text-paper hover:underline underline-offset-[0.22em] cursor-pointer transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px]"
                                         >
                                             <Github size={14} />
                                             GitHub
                                         </a>
                                     ) : (
-                                        <span className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-zinc-600 bg-zinc-800/30 border border-zinc-800 rounded-lg cursor-not-allowed">
+                                        <span className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-muted bg-surface border border-zinc-800 rounded-lg cursor-not-allowed">
                                             <Github size={14} />
                                             GitHub (Coming Soon)
                                         </span>
@@ -245,13 +251,13 @@ export function Projects() {
                                             href={project.link}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-blue-600/80 border border-blue-500/40 rounded-lg hover:bg-blue-600 transition-colors"
+                                            className="inline-flex min-h-[44px] items-center gap-1.5 px-4 py-2 text-xs font-medium text-ink bg-accent border border-line rounded-[5px] hover:bg-accent-soft hover:underline underline-offset-[0.22em] cursor-pointer transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px]"
                                         >
                                             <ExternalLink size={14} />
                                             Live Demo
                                         </a>
                                     ) : (
-                                        <span className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-zinc-600 bg-zinc-800/30 border border-zinc-800 rounded-lg cursor-not-allowed">
+                                        <span className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-muted bg-surface border border-zinc-800 rounded-lg cursor-not-allowed">
                                             Live Demo Unavailable
                                         </span>
                                     )}
@@ -261,7 +267,6 @@ export function Projects() {
                     ))}
                 </div>
             </Timeline>
-
         </section>
     );
 }

@@ -1,8 +1,17 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Determination";
+  src: url("/fonts/determination/determination.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 @theme {
   --font-sans: "IBM Plex Sans", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
+  --font-pixel: "Determination", "IBM Plex Mono", monospace;
 }
 
 /* Design read: full-stack developer portfolio in an ANSI field-notes style, ENERGY 2 / RHYTHM 2 / MOTION 2. */
@@ -13,7 +22,7 @@
 /* Motion guides long-page reading and image changes; there is no looping hero motion, and reduced-motion preferences are honored. */
 :root {
   color-scheme: dark;
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--font-pixel);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   --ink: #080808;
@@ -33,7 +42,7 @@ body,
   margin: 0;
   background: var(--ink);
   color: var(--paper);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--font-pixel);
   scroll-behavior: smooth;
 }
 
@@ -572,10 +581,18 @@ body {
 }
 
 .hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(250px, 0.75fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
   position: relative;
   z-index: 1;
   width: min(100%, 1240px);
   margin-inline: auto;
+}
+
+.hero-copy {
+  min-width: 0;
 }
 
 .hero-kicker {
@@ -605,16 +622,77 @@ body {
 }
 
 .hero-section h1 {
-  max-width: 930px;
+  max-width: none;
+  white-space: nowrap;
   margin: 0;
-  font-size: clamp(3.25rem, 8.15vw, 7.4rem);
+  font-family: "Determination", "IBM Plex Mono", monospace;
+  font-size: clamp(3.5rem, 7.1vw, 6.5rem);
   font-weight: 600;
-  letter-spacing: -0.065em;
-  line-height: 0.98;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
 }
 
-.hero-section h1 span {
+.hero-rotator {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55em;
+  min-height: 1.8em;
+  margin: 0.85rem 0 0;
+  color: var(--paper);
+  font-size: clamp(1.5rem, 2.8vw, 2.55rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.hero-rotator-prefix {
+  color: var(--muted);
+}
+
+.hero-rotator-window {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  min-width: 10ch;
+  color: var(--paper);
+}
+
+.hero-rotator-word {
   display: block;
+  white-space: nowrap;
+}
+
+.hero-visual {
+  position: relative;
+  display: grid;
+  min-height: 440px;
+  place-items: center;
+  border-left: 1px solid var(--line);
+}
+
+.hero-portrait {
+  display: block;
+  width: min(100%, 430px);
+  max-height: min(62vh, 580px);
+  object-fit: contain;
+  filter: grayscale(1);
+}
+
+.hero-coordinate {
+  position: absolute;
+  color: var(--muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+.hero-coordinate-top {
+  top: 0;
+  right: 0;
+}
+
+.hero-coordinate-bottom {
+  right: 0;
+  bottom: 0;
 }
 
 .hero-section .hero-title-second {
@@ -656,8 +734,8 @@ body {
 }
 
 .hero-action-primary:hover {
-  background: #ffc17f;
-  border-color: #ffc17f;
+  background: #66d2f6;
+  border-color: #66d2f6;
 }
 
 .hero-action-secondary:hover {
@@ -740,9 +818,26 @@ body {
   }
 
   .hero-section h1 {
-    max-width: 650px;
-    font-size: clamp(3rem, 9.5vw, 4.6rem);
+    max-width: 100%;
+    font-size: clamp(2.8rem, 9vw, 4.2rem);
     letter-spacing: -0.055em;
+  }
+
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .hero-visual {
+    min-height: 280px;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    padding: 2rem 0;
+  }
+
+  .hero-portrait {
+    width: min(70vw, 330px);
+    max-height: 38vh;
   }
 
   .hero-summary {

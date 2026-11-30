@@ -61,7 +61,7 @@ export default function AsciiBackground() {
             palette: { light: "#8f8d86", dark: "#8f8d86" },
             speed: 0.4,
             cellSize: 11,
-            opacity: 1,
+            opacity: 0.8,
             mark: "glyph",
             cursor: true,
             tap: activePreset === presets.shockwave ? "ring" : undefined,

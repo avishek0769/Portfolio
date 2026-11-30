@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 const disciplines = [
-    "web/mobile applications",
+    "web/mobile apps",
     "business websites",
     "backend systems",
     "real-time systems",
@@ -50,25 +50,65 @@ export function Hero() {
                         className="flex items-baseline gap-[0.55em] min-h-[1.8em] mt-[0.85rem] mb-0 text-paper text-[clamp(1.5rem,2.8vw,2.55rem)] font-medium"
                         aria-label={`I build ${disciplines[activeWord]}`}
                     >
-                        <span className="text-muted text-[2.32rem]" aria-hidden="true">
+                        <span className="text-muted text-[1.32rem] lg:text-[2.32rem]" aria-hidden="true">
                             I build
                         </span>
                         <span
-                            className="relative inline-block overflow-hidden min-w-[10ch] text-paper"
+                            className="relative inline-block min-w-[10ch] text-paper"
                             aria-hidden="true"
                         >
-                            <AnimatePresence mode="wait" initial={false}>
-                                <motion.span
-                                    key={disciplines[activeWord]}
-                                    className="block whitespace-nowrap"
-                                    initial={reduceMotion ? false : { y: "100%", opacity: 0 }}
-                                    animate={{ y: "0%", opacity: 1 }}
-                                    exit={reduceMotion ? undefined : { y: "-100%", opacity: 0 }}
-                                    transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                                >
-                                    {disciplines[activeWord]}
-                                </motion.span>
-                            </AnimatePresence>
+                            <span className="block overflow-hidden">
+                                <AnimatePresence mode="wait" initial={false}>
+                                    <motion.span
+                                        key={disciplines[activeWord]}
+                                        className="block whitespace-nowrap text-[#66d2f6]"
+                                        initial={reduceMotion ? false : { y: "100%", opacity: 0 }}
+                                        animate={{ y: "0%", opacity: 1 }}
+                                        exit={reduceMotion ? undefined : { y: "-100%", opacity: 0 }}
+                                        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                                    >
+                                        {disciplines[activeWord]}
+                                    </motion.span>
+                                </AnimatePresence>
+                            </span>
+
+                            {/* Hand-drawn pencil underline — two rough strokes */}
+                            <motion.svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                className="absolute left-0 w-full overflow-visible pointer-events-none"
+                                style={{ bottom: "-0.22em", height: "0.45em" }}
+                                preserveAspectRatio="none"
+                                viewBox="0 0 200 12"
+                                aria-hidden="true"
+                                initial={{ pathLength: 0, opacity: 0 }}
+                                animate={{ pathLength: 1, opacity: 1 }}
+                                transition={{ duration: 0.55, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                            >
+                                {/* stroke 1 — slightly wavy, dips a little */}
+                                <motion.path
+                                    d="M 1 5 C 18 3, 38 8, 60 5 C 82 2, 102 7, 124 5 C 146 3, 166 7, 199 5"
+                                    fill="none"
+                                    stroke="#66d2f6"
+                                    strokeWidth="1.6"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    initial={{ pathLength: 0, opacity: 0 }}
+                                    animate={{ pathLength: 1, opacity: 0.75 }}
+                                    transition={{ duration: 0.5, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                                />
+                                {/* stroke 2 — slightly lower, drifts a bit more, offset for pencil feel */}
+                                <motion.path
+                                    d="M 2 8.5 C 22 6.5, 44 11, 68 8 C 92 5, 114 10, 138 8 C 162 6, 180 10, 199 8"
+                                    fill="none"
+                                    stroke="#66d2f6"
+                                    strokeWidth="1.1"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    initial={{ pathLength: 0, opacity: 0 }}
+                                    animate={{ pathLength: 1, opacity: 0.45 }}
+                                    transition={{ duration: 0.5, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                                />
+                            </motion.svg>
                         </span>
                     </p>
 

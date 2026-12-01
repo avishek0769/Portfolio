@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
 import {
     ChevronLeft,
@@ -150,6 +151,14 @@ export default function FreelanceProjects() {
         if (!fullscreenImage) return undefined;
 
         const previousFocus = document.activeElement;
+        const root = document.documentElement;
+        const body = document.body;
+        const previousRootOverflow = root.style.overflow;
+        const previousBodyOverflow = body.style.overflow;
+        const previousBodyTouchAction = body.style.touchAction;
+        root.style.overflow = "hidden";
+        body.style.overflow = "hidden";
+        body.style.touchAction = "none";
         window.requestAnimationFrame(() => closeButtonRef.current?.focus());
         const closeOnEscape = (event) => {
             if (event.key === "Escape") setFullscreenImage(null);
@@ -162,6 +171,9 @@ export default function FreelanceProjects() {
         window.addEventListener("keydown", closeOnEscape);
         return () => {
             window.removeEventListener("keydown", closeOnEscape);
+            root.style.overflow = previousRootOverflow;
+            body.style.overflow = previousBodyOverflow;
+            body.style.touchAction = previousBodyTouchAction;
             previousFocus?.focus?.();
         };
     }, [fullscreenImage]);
@@ -245,7 +257,20 @@ export default function FreelanceProjects() {
                 <div className="lg:col-span-7 flex flex-col items-center justify-center relative min-h-[380px] sm:min-h-[460px]">
                     {/* Website Browser Frame Mockup */}
                     {!project.isApp ? (
-                        <div className="w-full max-w-2xl relative">
+                        <div className="w-full max-w-2xl">
+                            <div className="mb-2 flex items-center justify-between gap-2">
+                                <button type="button" onClick={handlePrevImage} aria-label="Previous screenshot" className="grid size-11 shrink-0 place-items-center rounded-[5px] border border-line bg-surface text-paper hover:bg-accent-soft cursor-pointer focus-visible:outline-[3px] focus-visible:outline-accent">
+                                    <ChevronLeft size={20} aria-hidden="true" />
+                                </button>
+                                <span className="min-w-0 flex-1 text-center font-mono text-xs text-muted">{currentImageIndex + 1} / {project.images.length}</span>
+                                <button type="button" onClick={() => setFullscreenImage(project.images[currentImageIndex])} aria-label={`Open screenshot ${currentImageIndex + 1} for ${project.title}`} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-[5px] border border-line bg-ink px-3 text-xs text-paper hover:border-accent cursor-pointer focus-visible:outline-[3px] focus-visible:outline-accent">
+                                    <Maximize2 size={14} aria-hidden="true" />
+                                    <span>Open image</span>
+                                </button>
+                                <button type="button" onClick={handleNextImage} aria-label="Next screenshot" className="grid size-11 shrink-0 place-items-center rounded-[5px] border border-line bg-surface text-paper hover:bg-accent-soft cursor-pointer focus-visible:outline-[3px] focus-visible:outline-accent">
+                                    <ChevronRight size={20} aria-hidden="true" />
+                                </button>
+                            </div>
                             <div className="relative aspect-[16/9] w-full overflow-hidden">
                                 <AnimatePresence mode="wait">
                                     <motion.img
@@ -262,33 +287,6 @@ export default function FreelanceProjects() {
                                     />
                                 </AnimatePresence>
 
-                                <button
-                                    type="button"
-                                    className="absolute z-[15] top-3 right-3 inline-flex min-w-[44px] min-h-[44px] items-center gap-[0.45rem] px-3 py-[0.6rem] border border-line bg-ink text-paper font-inherit text-[0.78rem] hover:not-disabled:border-accent cursor-pointer transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px]"
-                                    aria-label={`Open screenshot ${currentImageIndex + 1} for ${project.title}`}
-                                    onClick={() => setFullscreenImage(project.images[currentImageIndex])}
-                                >
-                                    <Maximize2 size={14} aria-hidden="true" />
-                                    <span>Open image</span>
-                                </button>
-
-                                {/* Slider Navigation Arrows */}
-                                <button
-                                    type="button"
-                                    onClick={handlePrevImage}
-                                    aria-label="Previous screenshot"
-                                    className="min-w-[44px] min-h-[44px] absolute left-3 top-1/2 -translate-y-1/2 p-2.5 rounded-[5px] bg-surface hover:bg-accent-soft text-paper border border-white/10 hover:not-disabled:border-accent transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] cursor-pointer opacity-80 hover:opacity-100"
-                                >
-                                    <ChevronLeft size={20} />
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={handleNextImage}
-                                    aria-label="Next screenshot"
-                                    className="min-w-[44px] min-h-[44px] absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-[5px] bg-surface hover:bg-accent-soft text-paper border border-white/10 hover:not-disabled:border-accent transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] cursor-pointer opacity-80 hover:opacity-100"
-                                >
-                                    <ChevronRight size={20} />
-                                </button>
                             </div>
                         </div>
                     ) : (
@@ -464,12 +462,12 @@ export default function FreelanceProjects() {
             </div>
 
             {/* Project Prev / Next Navigation */}
-            <div className="flex items-center justify-between mt-6 pt-5 border-t border-zinc-800/60">
+            <div className="flex items-center justify-between mt-6 pt-5 border-t border-zinc-800/60 max-[600px]:flex-wrap max-[600px]:gap-y-2">
                 <button
                     type="button"
                     onClick={() => setActiveTab((prev) => Math.max(prev - 1, 0))}
                     disabled={activeTab === 0}
-                    className={`min-w-[44px] min-h-[44px] flex items-center gap-2.5 px-5 py-2.5 rounded-[5px] font-medium text-sm border hover:not-disabled:border-accent transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] ${
+                    className={`min-w-[44px] min-h-[44px] flex items-center gap-2.5 px-5 py-2.5 rounded-[5px] font-medium text-sm border hover:not-disabled:border-accent transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] max-[600px]:basis-[calc(50%-0.5rem)] max-[600px]:justify-center max-[600px]:px-2 ${
                         activeTab === 0
                             ? "opacity-55 cursor-not-allowed bg-surface border-zinc-800 text-muted"
                             : "bg-surface border-zinc-700 text-muted hover:bg-surface hover:text-paper hover:border-zinc-600 cursor-pointer"
@@ -479,7 +477,7 @@ export default function FreelanceProjects() {
                     <span>Previous</span>
                 </button>
 
-                <div className="flex items-center gap-[0.15rem]" role="group" aria-label="Choose client project">
+                <div className="flex items-center justify-center gap-[0.15rem] max-[600px]:order-3 max-[600px]:w-full" role="group" aria-label="Choose client project">
                     {freelanceProjects.map((_, idx) => (
                         <button
                             key={idx}
@@ -501,7 +499,7 @@ export default function FreelanceProjects() {
                     type="button"
                     onClick={() => setActiveTab((prev) => Math.min(prev + 1, freelanceProjects.length - 1))}
                     disabled={activeTab === freelanceProjects.length - 1}
-                    className={`min-w-[44px] min-h-[44px] flex items-center gap-2.5 px-5 py-2.5 rounded-[5px] font-medium text-sm border hover:not-disabled:border-accent transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] ${
+                    className={`min-w-[44px] min-h-[44px] flex items-center gap-2.5 px-5 py-2.5 rounded-[5px] font-medium text-sm border hover:not-disabled:border-accent transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] max-[600px]:basis-[calc(50%-0.5rem)] max-[600px]:justify-center max-[600px]:px-2 ${
                         activeTab === freelanceProjects.length - 1
                             ? "opacity-55 cursor-not-allowed bg-surface border-zinc-800 text-muted"
                             : "bg-accent border-line text-ink hover:bg-accent-soft hover:text-paper cursor-pointer"
@@ -539,41 +537,50 @@ export default function FreelanceProjects() {
             </motion.div>
 
             {/* Fullscreen Lightbox Modal */}
-            <AnimatePresence>
+            {typeof document !== "undefined" && createPortal(<AnimatePresence>
                 {fullscreenImage && (
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 bg-surface p-4 sm:p-10 flex items-center justify-center cursor-zoom-out"
+                        className="fixed inset-0 z-[9999] flex flex-col items-center overscroll-none bg-black/65 backdrop-blur-xl p-3 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-8 cursor-zoom-out"
                         role="dialog"
                         aria-modal="true"
                         aria-label={`Screenshot preview for ${project.title}`}
                     >
-                        <button
-                            ref={closeButtonRef}
-                            type="button"
-                            aria-label="Close screenshot preview"
-                            onClick={() => setFullscreenImage(null)}
-                            className="min-w-[44px] min-h-[44px] absolute top-6 right-6 p-3 rounded-[5px] bg-surface hover:bg-zinc-700 hover:not-disabled:border-accent text-paper cursor-pointer transition-[color,background-color,border-color,opacity,transform] duration-[160ms] ease-out active:translate-y-px focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-[3px] z-50"
-                        >
-                            <X size={24} aria-hidden="true" />
-                        </button>
+                        <div className="z-10 mb-3 flex w-full max-w-6xl shrink-0 items-center justify-between gap-2">
+                            <button type="button" onClick={handlePrevImage} aria-label="Previous screenshot" className="grid size-12 shrink-0 place-items-center rounded-[5px] border border-white/20 bg-zinc-900 text-paper hover:bg-zinc-700 cursor-pointer focus-visible:outline-[3px] focus-visible:outline-accent">
+                                <ChevronLeft size={22} aria-hidden="true" />
+                            </button>
+                            <span className="flex-1 text-center font-mono text-xs text-muted">{currentImageIndex + 1} / {project.images.length}</span>
+                            <button type="button" onClick={handleNextImage} aria-label="Next screenshot" className="grid size-12 shrink-0 place-items-center rounded-[5px] border border-white/20 bg-zinc-900 text-paper hover:bg-zinc-700 cursor-pointer focus-visible:outline-[3px] focus-visible:outline-accent">
+                                <ChevronRight size={22} aria-hidden="true" />
+                            </button>
+                            <button
+                                ref={closeButtonRef}
+                                type="button"
+                                aria-label="Close screenshot preview"
+                                onClick={() => setFullscreenImage(null)}
+                                className="grid size-12 shrink-0 place-items-center rounded-[5px] border border-white/30 bg-zinc-900 text-paper hover:bg-zinc-700 cursor-pointer focus-visible:outline-[3px] focus-visible:outline-accent"
+                            >
+                                <X size={22} aria-hidden="true" />
+                            </button>
+                        </div>
                         <motion.img
                             initial={{ scale: 0.9 }}
                             animate={{ scale: 1 }}
                             exit={{ scale: 0.9 }}
-                            src={fullscreenImage}
+                            src={project.images[currentImageIndex]}
                             alt={`Full-size screenshot ${currentImageIndex + 1} of ${project.title}`}
                             width={project.isApp ? 390 : 1280}
                             height={project.isApp ? 844 : 720}
-                            className={`max-w-full max-h-full object-contain rounded-xl border border-white/10 ${
+                            className={`min-h-0 min-w-0 max-w-full max-h-full flex-1 object-contain rounded-xl border border-white/10 ${
                                 project.isApp ? "aspect-[9/19]" : "aspect-video"
                             }`}
                         />
                     </motion.div>
                 )}
-            </AnimatePresence>
+            </AnimatePresence>, document.body)}
         </section>
     );
 }

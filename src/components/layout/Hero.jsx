@@ -50,7 +50,7 @@ export function Hero() {
                         className="flex items-baseline gap-[0.55em] min-h-[1.8em] mt-[0.85rem] mb-0 text-paper text-[clamp(1.5rem,2.8vw,2.55rem)] font-medium"
                         aria-label={`I build ${disciplines[activeWord]}`}
                     >
-                        <span className="text-muted text-[1.32rem] lg:text-[2.32rem]" aria-hidden="true">
+                        <span className="text-muted text-[1.2rem] sm:text-[1.6rem] md:text-[1.85rem] lg:text-[2.32rem]" aria-hidden="true">
                             I build
                         </span>
                         <span
@@ -61,7 +61,7 @@ export function Hero() {
                                 <AnimatePresence mode="wait" initial={false}>
                                     <motion.span
                                         key={disciplines[activeWord]}
-                                        className="block whitespace-nowrap text-[#66d2f6]"
+                                        className="block text-[1.2rem] sm:text-[1.6rem] md:text-[1.85rem] lg:text-[2.32rem] whitespace-nowrap text-[#66d2f6]"
                                         initial={reduceMotion ? false : { y: "100%", opacity: 0 }}
                                         animate={{ y: "0%", opacity: 1 }}
                                         exit={reduceMotion ? undefined : { y: "-100%", opacity: 0 }}
